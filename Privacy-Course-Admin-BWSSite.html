@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><title>Course Access Admin | Block Wall Street</title><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1428'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23d4a94a' stroke-width='3'/%3E%3Cpath d='M22 28v-6a10 10 0 0 1 20 0v6' fill='none' stroke='%23f0cf7a' stroke-width='5' stroke-linecap='round'/%3E%3Crect x='16' y='28' width='32' height='22' rx='5' fill='%23d4a94a'/%3E%3Ccircle cx='32' cy='38' r='3.5' fill='%230a1428'/%3E%3Crect x='30.5' y='38' width='3' height='7' rx='1.5' fill='%230a1428'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#050b1a;color:#e8ecf4;line-height:1.55}
+a{color:#f0cf7a}.wrap{max-width:860px;margin:auto;padding:0 18px}
+.hero{background:linear-gradient(160deg,#050b1a,#0a1428 55%,#14213f);padding:44px 0 30px;border-bottom:1px solid #243459}
+.brand{color:#d4a94a;letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:700}
+h1{font-size:clamp(30px,6vw,46px);margin:8px 0;color:#fff;line-height:1.1}h2{color:#f0cf7a;margin:30px 0 10px}
+.card{background:#101c38;border:1px solid #243459;border-radius:14px;padding:18px;margin:14px 0}
+.btn{display:inline-block;background:#d4a94a;color:#1a1405;font-weight:800;font-size:18px;padding:15px 26px;border-radius:12px;text-decoration:none;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:#f0cf7a;border:1px solid #d4a94a}
+input{width:100%;padding:12px;font-size:16px;background:#16264a;color:#e8ecf4;border:1px solid #243459;border-radius:8px;margin:4px 0 10px}
+label{font-size:13px;color:#9aa8c4}.small{font-size:13px;color:#9aa8c4}footer{padding:30px 0;color:#7d8aa6;font-size:12px;text-align:center}
+.ok{color:#3fb97f}.bad{color:#ff9a98}
+</style></head><body>
+<header class="hero"><div class="wrap"><div class="brand">Block Wall Street &middot; Admin</div><h1>Give course access</h1>
+<p>For Chime, crypto or comped students. They get the same email with their code and links.</p></div></header>
+<main class="wrap"><div class="card">
+<label>Admin password</label><input id="tok" type="password" autocomplete="off">
+<label>Student email</label><input id="em" type="email" placeholder="student@email.com">
+<label>Student name (optional)</label><input id="nm" type="text" placeholder="First Last">
+<button class="btn" onclick="give()" style="font-size:16px">Send access</button>
+<div id="m" style="margin-top:12px"></div></div></main>
+<footer><div class="wrap">Keep this page private. It does nothing without the admin password.</div></footer>
+<script>
+function give(){var m=document.getElementById('m');m.className='';m.textContent='Working...';
+var b={token:document.getElementById('tok').value,email:document.getElementById('em').value.trim(),name:document.getElementById('nm').value.trim()};
+fetch('https://bws-course.blockwallstreet638.workers.dev/api/admin/grant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)})
+.then(function(r){return r.json();}).then(function(j){
+ if(j.ok){m.className='ok';m.innerHTML='Done. '+(j.emailSent?'Email sent to '+b.email+'.':'<b>Access created but the email did not send.</b> Give them this code yourself:')+'<br>Access code: <b>'+j.code+'</b>';}
+ else{m.className='bad';m.textContent=j.error||'Failed';}})
+.catch(function(){m.className='bad';m.textContent='Could not reach the server.';});}
+</script></body></html>
