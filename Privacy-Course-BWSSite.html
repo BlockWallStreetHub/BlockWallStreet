@@ -128,8 +128,8 @@ a.btn{display:inline-block;text-decoration:none}
   <div class="brand">Block Wall Street · Class Course · Deep-Dive Edition</div>
   <h1>Privacy in Crypto</h1>
   <p>A full, project-by-project breakdown of five networks shaping the privacy narrative: <b>Zcash, NEAR, Starknet, Zano and Midnight</b>. Real history, how the tech works, token design, real exploits, and what could go wrong.</p>
-  <div><span class="pill">9 modules</span><span class="pill">30+ lessons</span><span class="pill">Quiz every module</span><span class="pill">50-question final</span><span class="pill">Glossary</span><span class="pill">Certificate</span></div>
-  <div class="jump"><button onclick="goId('howto')">🎬 The Walk Through (12 video lessons)</button><button class="ghost" onclick="goId('final')">Final Exam</button><button class="ghost" onclick="go(SECTIONS.length,0)">Certificate</button></div>
+  <div><span class="pill">10 modules</span><span class="pill">50+ lessons</span><span class="pill">About 4 hours</span><span class="pill">Harder quizzes, 70% to pass</span><span class="pill">80-question final from a 200+ bank</span><span class="pill">Glossary</span><span class="pill">Certificate</span></div>
+  <div class="jump"><button onclick="goId('howto')">🎬 The Walk Through (12 video lessons)</button><button class="ghost" onclick="goId('lab')">Applied Lab (Module 8)</button><button class="ghost" onclick="goId('final')">Final Exam</button><button class="ghost" onclick="go(SECTIONS.length,0)">Certificate</button></div>
 </header>
 <nav><div class="chips" id="chips"></div><div class="bar"><i id="barfill"></i></div></nav>
 <main id="main"></main>
@@ -1207,11 +1207,11 @@ Q('Which is a connection between projects mentioned in the lesson?',['NEAR Inten
 Q('Which checklist question asks about regulation?',['What does regulation say where you live?','Is the roadmap long?','Is the logo nice?','How many followers does it have?'],0,'Question 11 in the checklist.')
 ]}
 ,
-{id:'final',short:'Final Exam',title:'Final Exam (50 questions)',kicker:'Final exam · Everything counts',final:true,
+{id:'final',short:'Final Exam',title:'Final Exam (80 questions)',kicker:'Final exam · Everything counts',final:true,
 parts:[
 {t:'Exam',html:`
 <h2>Final Exam</h2>
-<p>This exam covers the course content: foundations, Zcash, NEAR, Starknet, Zano, Midnight, and the wrap-up. The Walk Through, at the very end of the course, has its own quiz. There are <b>50 questions</b>. It counts for <b>40%</b> of your overall grade, and your module quizzes count for the other 60%.</p>
+<p>This exam covers the course content: foundations, Zcash, NEAR, Starknet, Zano, Midnight, the wrap-up and the Applied Lab. The Walk Through, at the very end of the course, has its own quiz. Each attempt draws <b>80 questions at random from a bank of more than 200</b>, so a retake is a different test. You need <b>75%</b> to pass. It counts for <b>40%</b> of your overall grade, and your module quizzes count for the other 60%.</p>
 <div class="card"><b>Tips.</b>
 <ul><li>Go back to any lesson with the chips at the top. Your quiz scores are saved.</li>
 <li>Several questions are real-world scenarios. Ask the four questions: what is hidden, optional or default, who can see, what could go wrong.</li>
@@ -2135,6 +2135,697 @@ Q('Midnight uses what, and not ADA, as gas on its own network?',['DUST, which yo
 ]}
 ];
 
+/* ================= EXPANSION: Applied Lab, harder quizzes, 80-of-200 final ================= */
+var LAB_PARTS=[];
+LAB_PARTS.push({t:'Threat modeling: who are you hiding from?',html:`
+<h2>Threat Modeling: Who Are You Hiding From?</h2>
+<p>So far you have learned <b>how</b> each project hides data. This module teaches you to decide <b>whether and how much privacy you actually need</b>. Professionals call this <b>threat modeling</b>. It starts with one simple question: <i>who exactly am I trying to keep this information from?</i> A tool that stops one watcher can be useless against another.</p>
+<div class="key"><b>Key idea.</b> There is no such thing as "private" without a name after it. A system is private <i>from someone</i>. Zcash's shielded pool is private from the public. It is not private from a person who holds your viewing key. A NEAR confidential swap is private from the public, but not from the operators of the private shard.</div>
+
+<h3>The six watchers</h3>
+<table><tr><th>Watcher</th><th>What they can usually see</th><th>What they want</th></tr>
+<tr><td>The curious public</td><td>Anything on a public chain: balances, payment history, counterparties</td><td>Gossip, profiling, targeting</td></tr>
+<tr><td>Chain-analysis firms</td><td>Public chains plus any link they can infer (exchange sign-ups, reused addresses, timing)</td><td>To sell clusters of linked addresses to others</td></tr>
+<tr><td>Exchanges and custodians</td><td>Your identity, deposits, withdrawals and trading history</td><td>Compliance and risk control</td></tr>
+<tr><td>Counterparties</td><td>Whatever you reveal to them: an address, an invoice, a delivery name</td><td>Often nothing hostile, but they can talk or get hacked</td></tr>
+<tr><td>Criminals</td><td>Public balances, social posts, leaked databases</td><td>To find a rich target. Remember the 34 wrench attacks counted in early 2026</td></tr>
+<tr><td>Authorities and auditors</td><td>Whatever the law lets them demand, plus any data you disclosed</td><td>To enforce the rules</td></tr>
+</table>
+<p>Notice that most of these watchers are <b>not</b> defeated by cryptography alone. An exchange that holds your passport already knows who you are. A criminal who watched you post a screenshot does not need a chain analyst.</p>
+
+<h3>Match the project to the watcher</h3>
+<table><tr><th>If your worry is...</th><th>Then ask...</th><th>Course examples</th></tr>
+<tr><td>Strangers reading my balance</td><td>Is my balance hidden by default, or only if I opt in?</td><td>Zano hides by default. Zcash needs you to hold ZEC in a shielded pool. Starknet needs you to shield first.</td></tr>
+<tr><td>Traders copying or front-running my order</td><td>Is the order itself hidden before it fills?</td><td>NEAR Confidential Intents hides size, pair and timing inside the private shard.</td></tr>
+<tr><td>A business revealing salaries or suppliers</td><td>Can I hide amounts but still prove facts to an auditor?</td><td>Viewing keys (Zcash, Starknet) and selective disclosure (Midnight).</td></tr>
+<tr><td>Someone linking my main wallet to my DeFi activity</td><td>Is the <i>link</i> broken, or only the amount?</td><td>Starknet Shadow Accounts break the link but keep the shadow account's positions public.</td></tr>
+<tr><td>Proving something without exposing records</td><td>Does the app prove a statement while the data stays on my device?</td><td>Midnight: a local proof server makes the proof; only the proof goes on-chain.</td></tr>
+</table>
+
+<h3>Four worked profiles</h3>
+<div class="case"><h4>1. The freelancer</h4>
+<p>A designer gets paid in crypto by several clients. If she uses one public address on every invoice, each client can see what the others paid. Her real risk is <b>counterparties and the curious public</b>. The fix is not exotic cryptography. It is a fresh receive address per client, or a private payment method. A default-private chain protects her without extra effort. An optional-privacy chain protects her only if she remembers to use the shielded side every time.</p></div>
+<div class="case"><h4>2. The DAO treasurer</h4>
+<p>A group holds a large treasury and needs to pay vendors. Public balances invite attackers and let competitors read the budget. But the members also need to show their books to the community. Her need is <b>hidden from the public, visible to chosen parties</b>. That is the selective-disclosure pattern, so viewing keys or Midnight-style disclosure fit better than a system that hides everything from everyone.</p></div>
+<div class="case"><h4>3. The large trader</h4>
+<p>A fund wants to buy a big position without moving the price against itself. Its threat is <b>front-running and MEV</b>. It needs the order hidden until it is filled. That is exactly the pitch of Confidential Intents. The fund must accept the trust cost: a permissioned set of operators and trusted hardware in Phase 0.</p></div>
+<div class="case"><h4>4. The person at physical risk</h4>
+<p>Someone with a large balance fears being targeted. Here the biggest danger is a <b>link between a real name and an address</b>. Hiding amounts helps, but the first priority is keeping that link from forming at all: not posting addresses, not reusing them, and being careful at every public edge such as exchange withdrawals. No chain can protect against a screenshot the owner posts.</p></div>
+
+<h3>The cost side of the ledger</h3>
+<p>More privacy is not free. Every choice trades something away:</p>
+<ul>
+<li><b>Liquidity and listings.</b> Default-private assets are harder for compliant exchanges to list (Zano's thin market is the example).</li>
+<li><b>Trust.</b> Easier-to-ship privacy often leans on hardware or operators (NEAR, Midnight today).</li>
+<li><b>Auditability.</b> Hidden ledgers are harder to check for hidden bugs. That is the lesson of the Orchard bug.</li>
+<li><b>Complexity.</b> Two-token systems like NIGHT and DUST, shielding steps and unified addresses all create chances for mistakes.</li>
+</ul>
+<div class="think"><b>Pause and think:</b> Write down one real situation where you would want privacy. Name the watcher. Then pick the project from this course that best fits, and name the one thing you would still have to trust.</div>
+<div class="warn"><b>Reminder.</b> This is education about how the technology works. It is not advice about what to buy, and rules differ by country.</div>
+`});
+
+LAB_PARTS.push({t:'The trust ladder: math, hardware, operators, law',html:`
+<h2>The Trust Ladder: Math, Hardware, Operators and Law</h2>
+<p>Every private system asks you to trust <i>something</i>. The skill is naming what, and asking how bad it would be if that thing failed. This lesson ranks the kinds of trust you met in the course and shows what breaks in each case.</p>
+
+<h3>Five kinds of "you must trust..."</h3>
+<table><tr><th>Trust type</th><th>You rely on</th><th>Course example</th><th>If it fails</th></tr>
+<tr><td>Math and code</td><td>The proof system and its implementation are correct</td><td>Zcash Orchard (Halo 2), Starknet STARKs</td><td>A soundness bug can forge value invisibly (Orchard, 2022 to 2026)</td></tr>
+<tr><td>Hardware</td><td>The chip maker and the sealed environment (TEE) hold up</td><td>NEAR Confidential Intents, NEAR AI (Intel TDX, NVIDIA)</td><td>A hardware flaw could expose data that was meant to be sealed</td></tr>
+<tr><td>Operators</td><td>A chosen group runs validators or bridges honestly</td><td>Midnight's nine federated operators; strkBTC's federated bridge; NEAR's permissioned shard</td><td>Collusion, outage, censorship or theft</td></tr>
+<tr><td>A disclosure party</td><td>An oversight entity or auditor guards your viewing keys</td><td>STRK20 oversight entity; Midnight viewing keys (planned Q1 2027)</td><td>Leak, abuse or legal pressure that opens your data</td></tr>
+<tr><td>The team's judgment</td><td>Developers make good emergency decisions</td><td>Zano's rollback; Zcash's soft fork then hard fork</td><td>Rewrites of history, lost transactions, "costs trust"</td></tr>
+</table>
+<div class="key"><b>Important.</b> "Math only" is a goal, not a guarantee. Even Zcash, the strongest case in the course, depended on correct code, and its Orchard circuit had a flaw for about four years. Rank systems by <i>how many different things must stay honest</i>, not by the marketing word "trustless."</div>
+
+<h3>Counting the things that must stay honest</h3>
+<p>One practical habit: list every party and component that has to behave for your money or your privacy to survive, then count them.</p>
+<div class="case"><h4>Example: private Bitcoin on Starknet (strkBTC today)</h4>
+<ol>
+<li>The Starknet proof system and pool contract must be correct.</li>
+<li>The sequencer must keep running (Starknet has had a brief outage with a published post-mortem).</li>
+<li>The federated bridge group (Twinstake, NEAR Intents, Luganodes, UTXO, Xverse) must hold the real BTC honestly.</li>
+<li>The oversight entity must guard disclosure keys well.</li>
+<li>The wallet and swap routers (Xverse, Ready, avnu) must work as expected.</li>
+</ol>
+<p>That is a long list. The roadmap aims to shrink item 3 from "a group must be honest" to "at least one member of a group must be honest" (the BitVM-style 1-of-N idea), and later to proofs verified on Bitcoin itself. Each step reduces the trust you need.</p></div>
+
+<h3>M-of-N versus 1-of-N</h3>
+<p>Groups matter in two different ways.</p>
+<ul>
+<li><b>Threshold (M-of-N).</b> A set number of members must <i>agree</i> to move funds. You are safe if fewer than M are bad. Wanchain's bridge used a threshold-signature relayer system, yet a flaw in how a message was encoded still let a signature be reused. The group was not the problem. The code around it was.</li>
+<li><b>1-of-N honest.</b> The system stays safe as long as <i>any one</i> member is honest and watching. That is a weaker assumption, which is why the strkBTC roadmap points to it as an upgrade.</li>
+</ul>
+<p>Moving from "most must be honest" to "one must be honest" is real progress, but it is still a trust assumption.</p>
+
+<h3>Hardware trust in plain terms</h3>
+<p>A TEE keeps data hidden <i>from the machine's owner</i>. An <b>attestation</b> is a signed receipt that the expected code is running. Intel Trust Authority signing NEAR AI Cloud attestations (Aug 12, 2026) means you no longer rely on NEAR's word alone, but you still rely on Intel. If the chip has a flaw, the seal may leak. So TEEs move trust from "the operator" to "the operator plus the chip maker."</p>
+
+<h3>Federation: strong brands, weak decentralization</h3>
+<p>Midnight launched with nine named operators, including Worldpay, Bullish, MoneyGram, Pairpoint by Vodafone, eToro, AlphaTON Capital, Google Cloud, Blockdaemon and Shielded Technologies. Big names make an outage or a theft less likely. They also make the network <b>easier to pressure</b>, because each operator has a legal address. Compare with Zcash, which has few full nodes (roughly 100 to 120 in one snapshot) but no single company that runs the chain.</p>
+
+<h3>Team judgment: the trust nobody likes to mention</h3>
+<p>When Zano discovered the minting flaw, the team decided to restart the chain from block 3,833,000. When Zcash found the Orchard flaw, a small group coordinated an emergency soft fork followed by a hard fork. Both worked. Both also showed that a few people can reshape the ledger in a crisis. A Zano team member said the rollback "costs trust." Ask of any project: <b>who can change the rules fast, and what stops them from abusing that power?</b></p>
+
+<h3>A scoring exercise</h3>
+<p>For each system below, write which trust types it needs. Check your list against the table above.</p>
+<ol class="steps">
+<li>A Zcash shielded payment from one shielded address to another.</li>
+<li>A NEAR Confidential Intents swap.</li>
+<li>A strkBTC transfer inside the Starknet privacy pool.</li>
+<li>A Midnight app that proves a user is over 18.</li>
+<li>Holding a Zano Confidential Asset.</li>
+</ol>
+<div class="think"><b>Pause and think:</b> Which would you rather trust: a group of nine famous companies, or a piece of math you cannot read yourself? There is no single right answer. What matters is that you can say what you chose and why.</div>
+`});
+
+LAB_PARTS.push({t:'Where privacy leaks: edges, timing and crowds',html:`
+<h2>Where Privacy Leaks: Edges, Timing and Crowds</h2>
+<p>Strong cryptography can still fail you at the <b>edges</b>, the places where private and public worlds touch. This lesson shows the leak points in each project so you can spot them in any new system.</p>
+
+<h3>The edge map</h3>
+<table><tr><th>Project</th><th>Where the private world meets the public one</th><th>What an observer can still see</th></tr>
+<tr><td>Zcash</td><td>Moving between transparent (t) and shielded (z) addresses</td><td>The amount and time of a deposit into, or a withdrawal out of, a shielded pool</td></tr>
+<tr><td>Starknet STRK20</td><td>Shield (deposit) and unshield (withdraw)</td><td>Both moments are public. Swap amounts and token types are visible because they change a public pool.</td></tr>
+<tr><td>Starknet Shadow Accounts</td><td>The shadow account itself</td><td>Its balances, transactions and positions stay public. Only the link to your main wallet is broken.</td></tr>
+<tr><td>NEAR Confidential Intents</td><td>The bridge in and out of the private shard</td><td>That a deposit and a settlement happened on public chains. Settlements stay auditable.</td></tr>
+<tr><td>Zano</td><td>Exchanges and bridges that touch the chain</td><td>Little on-chain, but whatever an exchange records about you off-chain</td></tr>
+<tr><td>Midnight</td><td>Public state on the UTXO-style ledger, plus NIGHT itself</td><td>NIGHT is unshielded and public. Only DUST and private contract state are shielded.</td></tr>
+</table>
+<div class="key"><b>Rule of thumb.</b> The strongest private system leaks at its entrance and exit. Always ask: <i>what is visible when I go in, and what is visible when I come out?</i></div>
+
+<h3>Timing and size matching</h3>
+<p>Imagine a pool holds hundreds of notes. A person deposits exactly 1,000 tokens at 2:00 pm. Seven minutes later someone withdraws exactly 1,000 tokens to a fresh address. Even though the pool hides everything inside, an observer can guess the two events are linked. The pool hid the middle, but the <b>matching size and the short gap</b> told the story.</p>
+<p>Two things make this guess harder for the observer:</p>
+<ul>
+<li><b>A bigger crowd.</b> If thousands of other users are depositing and withdrawing around the same time, there are many possible matches.</li>
+<li><b>Less obvious patterns.</b> Round numbers and instant exits are easy to match. This is exactly why the course keeps repeating the points about deposit and withdrawal events.</li>
+</ul>
+<p>Notice what this lesson does <i>not</i> say. It does not tell you a trick to beat the system. It teaches you to <b>read a project's claims critically</b>: if a private pool is small, or if most users enter and leave in matching amounts, the real privacy is weaker than the marketing.</p>
+
+<h3>The anonymity set, with numbers</h3>
+<p>The anonymity set is the crowd you hide in. The course gave you several ways crowds are measured, and each tells a different story:</p>
+<table><tr><th>Measure</th><th>What it says</th><th>Catch</th></tr>
+<tr><td>Zcash shielded supply share</td><td>About 8% in early 2024, roughly 30% by 2026</td><td>Trackers disagree (estimates of 4.41M to 5.12M shielded ZEC on one dashboard)</td></tr>
+<tr><td>Zcash shielded transaction share</td><td>A record 59.3% in Feb 2026 while public ZEC transactions stayed near 8,500 a day</td><td>Transaction share is not the same as supply share</td></tr>
+<tr><td>Monero ring size</td><td>16 (your spend plus 15 decoys) per spend</td><td>All users are private, but each spend hides among only 16</td></tr>
+<tr><td>Starknet privacy pool</td><td>One shared pool for many tokens</td><td>Privacy is stronger with more users in that pool</td></tr>
+</table>
+<p>A <b>shared</b> pool is usually better than many small <b>siloed</b> pools, because everyone hides in the same crowd. That is one reason STRK20 uses a single Starknet Privacy Pool for every token.</p>
+
+<h3>Metadata: the leaks outside the chain</h3>
+<ul>
+<li><b>Your IP address</b> when your wallet talks to a server.</li>
+<li><b>Your wallet app and exchange records</b>, which can tie your identity to an address.</li>
+<li><b>Timing</b> of when you are online and when you transact.</li>
+<li><b>Fees.</b> Midnight pays fees in shielded DUST so fee payments are harder to trace. Starknet's avnu paymaster can hide who pays fees.</li>
+</ul>
+<p>When Starknet says the user's own signing key works through account abstraction, and when Zcash wallets bundle several address types into a Unified Address, the aim is the same: make the <b>safe path the easy path</b> so ordinary users do not leak by accident.</p>
+
+<h3>Human mistakes: the biggest leak of all</h3>
+<ul>
+<li>Reusing one address everywhere.</li>
+<li>Posting a screenshot with a balance or address in it.</li>
+<li>Sending a coin from a labeled exchange wallet straight to a shielded pool and back out at the same size.</li>
+<li>Trusting a look-alike token or website. Many look-alike NIGHT tokens exist on BSC.</li>
+<li>Keeping the seed phrase in a photo or note on a phone.</li>
+</ul>
+
+<h3>Mini case: the price-versus-privacy trap</h3>
+<div class="case"><h4>"ZEC is up 700%, so privacy is booming"</h4>
+<p>A rising price does not prove that more coins are in shielded pools. If many buyers leave ZEC on an exchange, the exchange holds it in a transparent address. A better sign of real privacy use is the <b>shielded share of supply</b> rising while price is flat. The course also warned that trackers count pools differently, so treat any single percentage as an estimate.</p></div>
+
+<div class="think"><b>Pause and think:</b> A project says "1 million private transactions!" What three follow-up questions would you ask before treating that as proof that the privacy is strong?</div>
+`});
+
+LAB_PARTS.push({t:'Reading the failures: four events, one pattern',html:`
+<h2>Reading the Failures: Four Events, One Pattern</h2>
+<p>In 2026 the course covered four serious events: the Zcash Orchard soundness bug, the Zano Gateway Address exploit and rollback, the Wanchain bridge exploit that hit NIGHT, and the way each team responded. Studied one at a time they are stories. Studied together they show a <b>pattern</b> you can use on every new project.</p>
+
+<h3>Side by side</h3>
+<table><tr><th></th><th>Zcash Orchard bug</th><th>Zano Gateway exploit</th><th>Wanchain bridge exploit</th></tr>
+<tr><td>What failed</td><td>A flaw in the Orchard circuit (a soundness bug)</td><td>A validation flaw in the new Gateway Address logic</td><td>A TreasuryCheck function that joined 14 variable-length fields without separators or length markers</td></tr>
+<tr><td>How old was the code?</td><td>Live since May 31, 2022 (about four years)</td><td>Live for days: HF6 on Aug 26, first mint Aug 29, second Sept 25</td><td>Bridge launched for NIGHT in Dec 2025, exploited July 21, 2026</td></tr>
+<tr><td>What it threatened</td><td>Silent forging of value inside the pool</td><td>Creation of about 36.9M unauthorized ZANO (two events of about 18.4M)</td><td>Funds in the Cardano-side bridge treasury</td></tr>
+<tr><td>What limited the damage</td><td>The turnstile: value cannot leave a pool beyond what entered</td><td>Nothing on-chain. The team rewound the chain to block 3,833,000.</td><td>The Foundation said the issue was isolated and total supply was unchanged</td></tr>
+<tr><td>Who found it?</td><td>A researcher using an AI auditing agent (Taylor Hornby, engaged by Shielded Labs)</td><td>The attacker used it first. AI-assisted tests, audits and bounties had missed it.</td><td>The attacker used it first. BlockSec analyzed it afterwards.</td></tr>
+<tr><td>Market reaction</td><td>ZEC fell about 30% to 50%, then rebounded about 42%</td><td>Chain paused and restarted; trust damaged</td><td>NIGHT fell 30% or more, then partly rebounded about 19%</td></tr>
+</table>
+
+<h3>Five patterns to remember</h3>
+<ol class="steps">
+<li><b>New code is the riskiest code.</b> Gateway Addresses were new and broke within days. But Orchard shows that old code can hide flaws too, so "audited" and "old" are not safe words either.</li>
+<li><b>Privacy makes supply bugs harder to see.</b> With hidden amounts, nobody can just add up the coins. That is why safety nets like the turnstile matter. Zano's team judged that fake coins were impossible to spot or freeze, so rewinding the chain was the only way to restore the intended supply.</li>
+<li><b>Bridges concentrate value.</b> A bridge locks real tokens in one place. One encoding mistake in Wanchain's signature check was enough to drain it. Moving a token across a bridge adds a new trust layer.</li>
+<li><b>Emergency power sits with few people.</b> A small group chose the soft fork, the hard fork, and the rewind. That is useful in a crisis and worrying in peacetime.</li>
+<li><b>The numbers in headlines are unreliable at first.</b> Wanchain loss estimates ranged from 290M NIGHT (Whale Alert) to about 515M NIGHT (BlockSec). The Zano "$200 million" figure was 36.9M tokens at about $5.50, a paper value from a thin market.</li>
+</ol>
+
+<h3>Paper value versus real loss</h3>
+<p>Here is the arithmetic. 36.9 million ZANO multiplied by about $5.50 is roughly $203 million. That number appears in headlines. But Zano traded only about $1.3 million a day in early June 2026. If an attacker tried to sell even a small share of the minted coins, the price would collapse long before $200 million came out. So the <b>real</b> loss to the market was far smaller than the paper figure, and the larger cost was lost trust and a month of erased history.</p>
+<div class="warn"><b>Careful in both directions.</b> A scary headline can overstate a loss. A calm statement ("isolated to the bridge, supply unchanged") can understate the pain holders felt in price. Read the number, the date and the source.</div>
+
+<h3>What a good response looks like</h3>
+<ul>
+<li><b>Fast containment:</b> Zcash disabled Orchard within days of the May 29 discovery. Zano told people to pause economic activity.</li>
+<li><b>Clear dates and a post-mortem:</b> Zano published one on Oct 1 to 2. Wanchain's full post-mortem was still pending at the time of the coverage.</li>
+<li><b>Honest scope:</b> A Zano team member admitted the team had not understood the scope when it first promised a 24-hour fix.</li>
+<li><b>A fix that matches the problem:</b> Orchard got a corrected circuit through NU6.2 on June 3. Zano got a restart and Gateway Addresses were disabled until review.</li>
+</ul>
+
+<h3>Cause and cure at a glance</h3>
+<table><tr><th>Cause</th><th>Cure the course mentioned</th></tr>
+<tr><td>Hidden supply cannot be audited by outsiders</td><td>Turnstile-style limits, new pool accounting, or migrating to a fresh pool</td></tr>
+<tr><td>A new feature shipped without outside review</td><td>Independent audits of that exact feature, and a bounty. Zano's missed it anyway.</td></tr>
+<tr><td>Signed messages that can be reinterpreted</td><td>Clear separators and length markers. Longer term, ZK-based bridge designs (Hoskinson's call).</td></tr>
+<tr><td>A small group holds emergency keys</td><td>Governance that is open about who can act and when</td></tr>
+</table>
+<div class="think"><b>Pause and think:</b> Zcash and Zano both had supply-integrity bugs within about three months. Does that make you trust privacy technology less, or does the quick response make you trust the teams more? Write one sentence for each side, then decide what evidence would change your mind.</div>
+`});
+
+LAB_PARTS.push({t:'Compliance and the regulation question',html:`
+<h2>Compliance and the Regulation Question</h2>
+<p>Every project in this course has to answer the same awkward question: <b>can you protect ordinary people's privacy and still let the law work?</b> Each answer sits at a different point between "hidden from everyone" and "visible to the right people." This lesson lays those answers side by side so you can judge them yourself.</p>
+
+<h3>The spectrum of disclosure</h3>
+<table><tr><th>Project</th><th>How disclosure works</th><th>Status in the course</th></tr>
+<tr><td>Zcash</td><td>Viewing keys let a chosen person read specific transactions without being able to spend</td><td>Live. Privacy is optional, which makes Zcash friendlier to exchanges and regulators.</td></tr>
+<tr><td>Starknet STRK20</td><td>Layers: the user, wallets or custodians, an independent oversight entity (conditional decryption), then the public. Viewing keys are registered with a threshold-controlled third-party auditor. Asset screening blocks bad funds from entering.</td><td>Live. The party that runs oversight was not named in public coverage.</td></tr>
+<tr><td>NEAR Confidential Intents</td><td>Settlements remain auditable. Operators are permissioned.</td><td>Phase 0. Privacy is partial by design.</td></tr>
+<tr><td>Midnight</td><td>Selective disclosure per field. Viewing keys for auditors and regulators are planned.</td><td>Planned for Q1 2027, so the compliance story is partly a promise today.</td></tr>
+<tr><td>Zano</td><td>Privacy by default, including hidden asset types</td><td>The hardest fit for compliant exchanges and listings.</td></tr>
+</table>
+
+<h3>What regulators and exchanges have done</h3>
+<ul>
+<li><b>EU:</b> new anti-money-laundering rules set to start July 10, 2027 would bar regulated crypto firms from handling accounts that hold anonymity-enhancing coins. The course flagged that this came from Midnight coverage and that the exact scope must be checked.</li>
+<li><b>United States:</b> past actions hit privacy tools like mixers. Samourai was shut down and Wasabi dropped its CoinJoin feature.</li>
+<li><b>Exchanges:</b> many large exchanges have delisted or limited privacy coins.</li>
+</ul>
+
+<h3>Optional privacy versus default privacy, through a regulator's eyes</h3>
+<table><tr><th>Design</th><th>A regulator may like</th><th>A regulator may dislike</th></tr>
+<tr><td>Optional (Zcash)</td><td>Transparent addresses exist, so exchanges can use them. Viewing keys give a way to check.</td><td>Anyone can still choose the shielded side.</td></tr>
+<tr><td>Default (Zano)</td><td>Nothing, from a compliance point of view</td><td>No default visibility. Hard to screen funds.</td></tr>
+<tr><td>Disclosure-by-design (Midnight, STRK20)</td><td>A built-in path to open the books on request</td><td>Who holds the keys? Is the path used fairly?</td></tr>
+</table>
+
+<h3>"Conditional privacy" is still privacy, but a different kind</h3>
+<p>Starknet's design hides data from the public, yet an oversight entity can decrypt it when disclosure is mandatory. That means your privacy depends on the oversight party's rules and on the law of the place it operates. It protects you from the nosy public and from criminals. It does <b>not</b> protect you from a legal order. Zcash's viewing keys put that choice in <i>your</i> hands, because you decide whom to give a key. Midnight's selective disclosure is similar, as it lets the app and user decide which facts to reveal.</p>
+<div class="key"><b>Two very different questions.</b> (1) "Who <i>can</i> see my data in principle?" (2) "Who <i>decides</i> when they may?" Marketing usually answers only the first. Ask the second.</div>
+
+<h3>Compliance is more than viewing keys</h3>
+<ul>
+<li><b>Entry screening.</b> strkBTC lists asset screening to block bad funds from entering the pool.</li>
+<li><b>Scoped unshielding.</b> On a lawful request, specific activity can be revealed, not the whole history.</li>
+<li><b>Auditability of totals.</b> Zcash's turnstile and NEAR's auditable settlement let outsiders check totals, even when amounts are hidden.</li>
+</ul>
+
+<h3>Questions to ask about any "compliant privacy" claim</h3>
+<ol class="steps">
+<li>Who exactly can open the data, and under what condition?</li>
+<li>Is the oversight party named and accountable, or unnamed?</li>
+<li>Is the feature live, or only on a roadmap (Midnight's viewing keys are planned for Q1 2027)?</li>
+<li>Does it work for the whole system or only for part of it (NEAR's settlement is auditable, but the private shard is run by permissioned operators)?</li>
+<li>What happens if the law changes after I have already used it?</li>
+</ol>
+
+<div class="case"><h4>Worked example: "Is Midnight compliant?"</h4>
+<p>Midnight argues yes: selective disclosure plus planned viewing keys. But the viewing keys are not live yet, and the EU rules from July 10, 2027 might still apply depending on how they are written. A careful answer is: <i>"The design points toward compliance, the key feature is not shipped, and the legal question is open."</i> That is a stronger answer than either "yes" or "no."</p></div>
+<div class="think"><b>Pause and think:</b> Is "privacy that regulators can open on request" good enough for you? Write one situation where you would be fine with that, and one where you would not.</div>
+<div class="warn"><b>Not legal advice.</b> Rules differ by country and change quickly. Check the rules where you live before you use any of these tools.</div>
+`});
+
+LAB_PARTS.push({t:'Reading numbers like an analyst',html:`
+<h2>Reading Numbers Like an Analyst</h2>
+<p>Crypto headlines love big numbers. This lesson turns the course's own figures into a practice set so you learn to check them. You will do real arithmetic, spot base effects, and handle sources that disagree. Take a pencil. The answers follow each problem.</p>
+
+<h3>Five checks before you trust a number</h3>
+<ol class="steps">
+<li><b>Cumulative or per-period?</b> NEAR Intents' $29 to $30 billion was <i>cumulative</i>. Weekly volume was near $842 million in one September week.</li>
+<li><b>Volume, fees or revenue?</b> Volume is how much moved. Fees are what the protocol earned. Revenue to a token holder may be smaller still.</li>
+<li><b>Paper value or realized loss?</b> Tokens times a price from a thin market is only a paper number.</li>
+<li><b>What is the starting base?</b> A jump from 128 to 47,714 daily transactions is huge in percent, but it started tiny and may include app-driven or test activity.</li>
+<li><b>Who said it, and when?</b> Sponsored guides are promotional. Two reports can disagree because they measure different things or different dates.</li>
+</ol>
+
+<h3>Practice set</h3>
+<div class="card"><b>Problem 1: the fee rate.</b> A skeptic's May 28, 2026 analysis said NEAR Intents earned about $3.18 million in fees over four weeks on $1.83 billion of volume. What fee rate is that in basis points? (1 basis point = 0.01%.)
+<p class="small"><b>Answer:</b> 3.18 divided by 1,830 is about 0.00174, which is 0.174%, or about 17.4 basis points. This matches the "roughly 17 to 19 basis points" in the lesson.</p></div>
+
+<div class="card"><b>Problem 2: the headline.</b> About 36.9 million unauthorized ZANO were minted, and ZANO was worth about $5.50. What is the paper value? Why can it not be the real loss?
+<p class="small"><b>Answer:</b> 36.9 million times 5.50 is about $203 million. Zano traded about $1.3 million a day in early June, so selling anywhere near that much would crash the price first. It is a paper value.</p></div>
+
+<div class="card"><b>Problem 3: DUST.</b> Someone holds 100 NIGHT. The cap is 5 DUST per NIGHT and it fills in about one week. What is the cap, and about how much DUST per day does it fill?
+<p class="small"><b>Answer:</b> The cap is 500 DUST. 500 divided by 7 is about 71 DUST a day, matching the lesson's example. If the person moves the NIGHT, the linked DUST decays toward zero.</p></div>
+
+<div class="card"><b>Problem 4: concentration.</b> Of the 24 billion NIGHT, the Foundation holds 8.40 billion and TGE Ltd holds 3.66 billion, both without a lock. What share of supply is that?
+<p class="small"><b>Answer:</b> 8.40 plus 3.66 is 12.06 billion. 12.06 divided by 24 is 0.5025, or 50.25%. That is the unlocked concentration risk named in the course.</p></div>
+
+<div class="card"><b>Problem 5: NEAR issuance.</b> In October 2025 NEAR inflation was halved from about 5% to about 2.5%, cutting new supply from about 64 million to about 32 million NEAR a year. What does that imply about total supply? Then, if supply stayed about the same, roughly how many new NEAR a year would a 1.6% maximum issuance mean?
+<p class="small"><b>Answer:</b> 32 million divided by 0.025 is about 1.28 billion NEAR. At 1.6%, that is about 20 million NEAR a year. This is a rough estimate that assumes supply stays near that level, and it is a maximum, not a promise.</p></div>
+
+<div class="card"><b>Problem 6: base effects.</b> Midnight daily transactions rose from 128 to 47,714 between Sept 27 and Oct 26, 2026. About how many times larger is that, and why is the percentage not enough?
+<p class="small"><b>Answer:</b> 47,714 divided by 128 is about 373 times. The start was tiny, so any real activity looks enormous in percent. You also need to ask how many are real users versus tests, bots or app-driven traffic, and whether it lasts.</p></div>
+
+<div class="card"><b>Problem 7: shielded supply.</b> One dashboard estimated 4.41 million to 5.12 million shielded ZEC. About how wide is that range as a share of the lower number?
+<p class="small"><b>Answer:</b> 5.12 minus 4.41 is 0.71 million. 0.71 divided by 4.41 is about 16%. That is a big spread, which is why the course treats shielded supply as an estimate.</p></div>
+
+<div class="card"><b>Problem 8: conflicting loss estimates.</b> BlockSec said about 515 million NIGHT left the Wanchain treasury at about $0.0186. Whale Alert said 290 million. What dollar range does that give, and what should you conclude?
+<p class="small"><b>Answer:</b> 515 million times 0.0186 is about $9.6 million. 290 million times 0.0186 is about $5.4 million. The honest conclusion is "somewhere around $5 to $10 million, estimates disagree, wait for a post-mortem."</p></div>
+
+<h3>Reading a roadmap</h3>
+<p>Numbers about the future need their own checks. Midnight's phases show why.</p>
+<table><tr><th>Item</th><th>Earlier plan</th><th>Now</th></tr>
+<tr><td>Hua (full decentralization, cross-chain work)</td><td>Q3 2026</td><td>Pushed to 2027 and beyond</td></tr>
+<tr><td>Mōhalu (NIGHT staking, Cardano stake-pool block production)</td><td>Earlier</td><td>Q1 2027</td></tr>
+<tr><td>Viewing keys for auditors</td><td>Earlier</td><td>Q1 2027</td></tr>
+<tr><td>Zano Hard Fork 7 (full PoS)</td><td>Q3 2026</td><td>Status unclear after the restart used the same name</td></tr>
+</table>
+<p>A good habit: when you see a date, ask <b>how many times has it moved already?</b></p>
+
+<h3>Take-home rule</h3>
+<div class="key">A number is only useful with five labels attached: <b>what</b> it counts, <b>over what period</b>, <b>from what base</b>, <b>by whom</b>, and <b>as of when</b>. If any label is missing, treat the number as marketing.</div>
+<div class="think"><b>Pause and think:</b> Find one number in this course that you would now describe differently. Write the five labels for it.</div>
+`});
+
+LAB_PARTS.push({t:'Case lab: five scenarios worked end to end',html:`
+<h2>Case Lab: Five Scenarios Worked End to End</h2>
+<p>Now put everything together. Each scenario below is a realistic situation. Read it, try to answer on your own using the four questions and the 12-question checklist, then read the worked analysis. These scenarios are practice material built from the course's facts and are not real news stories.</p>
+
+<div class="case"><h4>Scenario 1: "Unbreakable privacy, fully trustless"</h4>
+<p>A new project claims its private pool is "unbreakable and trustless." It has a federated bridge, a team holding most of the unlocked tokens, and one audit from before its newest feature was added.</p>
+<p><b>Worked analysis.</b></p>
+<ul>
+<li><b>Trust:</b> a federated bridge means you trust a group. That alone contradicts "trustless" (compare strkBTC today).</li>
+<li><b>Concentration:</b> a team holding most unlocked supply is the same red flag as Midnight's 50.25% unlocked.</li>
+<li><b>Audit scope:</b> an audit that predates the newest feature does not cover it. Zano's Gateway Addresses were the new feature that failed.</li>
+<li><b>Language:</b> "unbreakable" is a claim, not evidence. Orchard's bug sat in code for four years.</li>
+</ul>
+<p><b>Verdict:</b> do not treat the marketing as evidence. Ask for the bridge trust model, the unlock schedule and an audit of the current code.</p></div>
+
+<div class="case"><h4>Scenario 2: A small company wants private payroll</h4>
+<p>A 40-person firm wants to pay staff in a stablecoin without every employee seeing everyone's pay, but its accountant must still be able to review the books.</p>
+<p><b>Worked analysis.</b></p>
+<ul>
+<li><b>Watchers:</b> coworkers and the curious public (hide), the accountant and tax authority (disclose).</li>
+<li><b>Fit:</b> a design with viewing keys or selective disclosure. Zcash viewing keys, STRK20's layered auditability with a private stablecoin (USDC joined STRK20 on June 25, 2026) and Midnight's planned disclosure all point the same way.</li>
+<li><b>Edges:</b> funding the payroll wallet and paying out are visible events, so timing and size can reveal patterns.</li>
+<li><b>Maturity:</b> STRK20 is live. Midnight's auditor keys are not yet. Zano hides everything by default, which is great for hiding but awkward for the accountant.</li>
+</ul>
+<p><b>Verdict:</b> the need is "hidden from the public, visible to chosen people," so choose from the disclosure-friendly designs, and check which parts are live today.</p></div>
+
+<div class="case"><h4>Scenario 3: The viral thread about fake coins</h4>
+<p>A thread says: "The Zcash Orchard bug means billions of fake ZEC exist and nobody can ever prove otherwise!"</p>
+<p><b>Worked analysis.</b></p>
+<ul>
+<li><b>True part:</b> nobody can cryptographically prove that no fake coins were created, because shielded data is hidden.</li>
+<li><b>Overreach:</b> the turnstile means value leaving the pool cannot exceed what went in, so forged value inside Orchard could not be withdrawn beyond the deposited total.</li>
+<li><b>Evidence of exploitation:</b> researchers judged active exploitation unlikely.</li>
+<li><b>Response:</b> an emergency soft fork, then NU6.2 with a corrected circuit.</li>
+</ul>
+<p><b>Verdict:</b> "cannot be proven" is true, "billions of fake ZEC exist" is not supported. Also note the real follow-up question: new pool accounting or migrating to a fresh pool.</p></div>
+
+<div class="case"><h4>Scenario 4: A look-alike NIGHT token</h4>
+<p>A friend sends a link to a "NIGHT" token on BNB Smart Chain with a flashy website and a low price, and says it is the real Midnight token.</p>
+<p><b>Worked analysis.</b></p>
+<ul>
+<li>The course warned that many look-alike NIGHT tokens exist on BSC, including meme tokens.</li>
+<li>The official BSC version exists via the Wanchain bridge, and bridged copies carry extra risk. That risk was proven on July 21, 2026.</li>
+<li>The native NIGHT is on Cardano, and in the walkthrough it is obtained in a Lace wallet through Minswap.</li>
+<li><b>Checks:</b> verify the contract address on official Midnight pages, compare name, symbol and price, start small, and check the first and last characters of every address.</li>
+</ul>
+<p><b>Verdict:</b> do not trust a link from a message. Verify the contract through official sources first.</p></div>
+
+<div class="case"><h4>Scenario 5: "Private Bitcoin, no trust needed"</h4>
+<p>A marketing page says a wrapped Bitcoin on a layer-2 gives "fully private Bitcoin with no trust needed."</p>
+<p><b>Worked analysis.</b></p>
+<ul>
+<li><b>Core fact:</b> Bitcoin itself does not verify Starknet proofs today, so any private-Bitcoin system outside Bitcoin depends on a bridge.</li>
+<li><b>strkBTC today:</b> the bridge is federated (Twinstake, NEAR Intents, Luganodes, UTXO and Xverse). The roadmap points to a BitVM-style 1-of-N setup and later proofs verified on Bitcoin, which may need a soft fork such as OP_CAT.</li>
+<li><b>If the bridge fails:</b> the wrapped coin can lose its backing, no matter how good the privacy is.</li>
+<li><b>Edges:</b> shielding and unshielding events are public.</li>
+</ul>
+<p><b>Verdict:</b> the privacy may be strong, but "no trust needed" is false. The honest label is "math plus a federation, improving over time."</p></div>
+
+<h3>Your final method</h3>
+<ol class="steps">
+<li>Name the watcher you care about.</li>
+<li>Ask the four questions: what is hidden, optional or default, who can see, what could go wrong.</li>
+<li>List what must stay honest and count it (the trust ladder).</li>
+<li>Find the edges: what is visible going in and coming out.</li>
+<li>Check the numbers with the five labels.</li>
+<li>Check what is <i>live</i> and what is <i>planned</i>.</li>
+</ol>
+<div class="key"><b>If you remember one thing from this course:</b> privacy is not a switch. It is a set of trade-offs between who can see, what you must trust, and what the law allows. The best students do not pick a favorite project. They learn to ask better questions.</div>
+<div class="think"><b>Final challenge:</b> Pick a "private" project that is not in this course. Without looking up its marketing, write down the six questions you would ask it, in order.</div>
+`});
+
+/* Each entry: [question, CORRECT, wrong1, wrong2, wrong3, explanation] */
+var CH={};
+CH.intro=[
+["Which tool hides which input is the real one by mixing it with decoys, and which course project uses it?","Ring signatures, used by Zano","Stealth addresses, used by Zcash","Viewing keys, used by Midnight","Nullifiers, used by Starknet","A ring signature proves one member of a group signed without saying which. Zano uses a related design."],
+["Which statement about a nullifier is correct?","It marks a note as spent without revealing which note it was","It lets an auditor read chosen transactions","It is a one-time receive address created by the sender","It is the ceremony that starts a SNARK system","Nullifiers stop double-spending while keeping the spent note hidden."],
+["A wallet company says Bitcoin is anonymous because addresses carry no names. Which correction is most accurate?","Bitcoin is pseudonymous: once one address is linked to you, every payment tied to it can be followed","Bitcoin is anonymous, but only for small amounts","Bitcoin hides the receiver but shows the sender","Bitcoin is anonymous unless you use a hardware wallet","Pseudonymous is not private. Chain-analysis firms make money linking addresses."],
+["Which pairing of a tool and its main trade-off is correct?","TEEs: you must trust the chip maker and the hardware","STARKs: they need a trusted setup ceremony","Ring signatures: they need a trusted setup ceremony","Viewing keys: they let the holder spend your coins","A TEE hides data from the machine owner, but hardware flaws do get found."],
+["Why does a larger anonymity set make privacy stronger?","More possible owners or senders makes it harder to guess the real one","It makes proofs smaller and faster","It removes the need for nullifiers","It prevents IP address leaks","With ten users it is easy to guess who is who. With thousands you blend into a crowd."],
+["Which is an example of privacy leaking even when the cryptography works perfectly?","Moving coins from a public address into a pool and out again at the same size and time","A STARK proof being larger than a SNARK proof","A ring made of 16 members","A turnstile limiting value leaving a pool","Matching size and timing lets observers guess the link."],
+["Which description fits Starknet's approach to privacy?","Privacy added on top of a public chain","Optional privacy on its own chain","Privacy by default on its own chain","A private smart-contract chain with built-in disclosure","Starknet is an Ethereum layer-2 that adds a private mode through STRK20."],
+["A project says 'your amounts are hidden.' Which conclusion is justified by that statement alone?","Nothing can be assumed yet about sender, receiver, asset type or metadata","The sender is hidden too","The receiver is hidden too","The asset type is hidden too","Always ask which of the six items is actually hidden."]
+];
+CH.zcash=[
+["Which list gives Zcash's shielded pools in launch order?","Sprout, Sapling, Orchard","Sapling, Sprout, Orchard","Orchard, Sapling, Sprout","Sprout, Orchard, Sapling","Sprout 2016, Sapling Oct 2018, Orchard May 31, 2022."],
+["A trader says ZEC price is up, so shielded supply must be up too. Which fact shows the claim can be false?","Coins bought and left on an exchange sit in transparent addresses","Orchard uses Halo 2","The turnstile caps issuance","NU7 shortened block time to 25 seconds","Price can rise without a single coin moving into a shielded pool."],
+["What did the NU6.2 hard fork do?","Re-enabled Orchard with a corrected circuit after an emergency soft fork had disabled it","Introduced lockboxes for development funding","Cut block time from 75 to 25 seconds","Added coinholder-directed retroactive grants","NU6.2 on June 3, 2026 followed the Orchard soundness bug."],
+["Which statement about the Orchard bug is best supported by the course?","Nobody can prove no fake coins were made, but the turnstile limits how much forged value could leave the pool","It was proven that no coins were forged","It leaked users' private transaction data","It was found within weeks of launch","Soundness bugs threaten supply, not secrecy. The bug sat in live code about four years."],
+["What does the January 2026 ECC split best show about Zcash?","The chain survives because no single company owns it, but governance can be messy","Zcash depends entirely on ECC to run","Zcash stopped producing blocks","The Zcash Foundation took over mining","The engineers formed ZODL, and Zashi became Zodl."],
+["Which of these did NU7 NOT do?","Change the halving schedule or daily issuance","Cut block time from 75 to 25 seconds (ZIP-218)","Disable old v4 transactions","Start the Network Sustainability Mechanism","The halving schedule and daily issuance stay the same."],
+["Which comparison of Zcash and Monero is correct?","Zcash has a 21M cap and optional privacy; Monero has tail emission and always-on privacy","Zcash has tail emission; Monero has a 21M cap","Both have always-on privacy","Both use ring signatures","Zcash uses zk-SNARKs; Monero uses ring signatures and stealth addresses."],
+["Zcash has roughly 100 to 120 full nodes in one snapshot versus about 4,000 for Monero. Which concern does that most directly raise?","Weaker decentralization","Higher transaction fees","Larger proofs","A need for a trusted setup","Fewer nodes can mean less decentralization."]
+];
+CH.near=[
+["Which statement about NEAR's privacy is most accurate?","The base chain is public; privacy comes from Confidential Intents and NEAR AI","NEAR is a ring-signature privacy coin","Every NEAR transaction is shielded by default","NEAR uses Halo 2 proofs on its base chain","NEAR itself is not a privacy coin."],
+["What is private about an ordinary NEAR Intents swap, with no confidential layer?","Nothing by itself: the deposit and delivery are visible on-chain","The sender and receiver","The amount","The routing trail","Privacy needs the Confidential Intents layer."],
+["Inside the Confidential Intents Phase 0 private shard, which details are hidden?","Order size, pair, direction and timing","That a deposit and a settlement happened on public chains","The overall settlement","Lending balances","Hidden: origin wallet, routing trail and order details. Settlement stays auditable."],
+["In Phase 0 of Confidential Intents, whom must you trust?","Permissioned validators and the TEE hardware","Nobody, because it is pure math","Only miners","The Zcash turnstile","Trust assumptions include operators and hardware."],
+["What does a hardware attestation give you?","A signed receipt that specific code runs in a sealed environment, without removing trust in the chip maker","A proof that the hardware has no flaws","A zero-knowledge proof of the whole network","A guarantee that prompts cannot leak from your own mistakes","Attestation checks the setup but does not remove hardware trust."],
+["A bull report and a skeptic report disagree about NEAR Intents fees. What is the best response?","Check their dates, definitions and official data","Average the two numbers","Believe the more recent tweet","Believe the bigger number","The reports may measure different things or different dates."],
+["Why does the course call NEAR's value capture unclear?","High swap volume does not automatically mean value for the token, and sources disagree on fees and buybacks","NEAR has no swap volume","NEAR has no token","Fees are banned in the EU","Always separate volume, fees and token value."],
+["The skeptic analysis cited about $3.18M of fees on $1.83B of volume in four weeks. About what fee rate is that?","About 17 basis points","About 1.7 basis points","About 170 basis points","About 0.17 basis points","3.18 divided by 1,830 is about 0.174%."]
+];
+CH.starknet=[
+["Which list shows Starknet's 2026 events in the correct order?","strkBTC live (May 12), STRK20 mainnet (June 9), USDC added (June 25), Shadow Accounts (Oct 13)","STRK20 mainnet, strkBTC live, Shadow Accounts, USDC added","Shadow Accounts, STRK20 mainnet, USDC added, strkBTC live","USDC added, strkBTC live, Shadow Accounts, STRK20 mainnet","The dates are May 12, June 9, June 25 and Oct 13."],
+["In a private Ekubo swap, what stays hidden?","Who the trader was","The token type","The amount","The effect on the public pool","The swap touches a public pool, so token and amount are visible."],
+["A user holds a large position in a Shadow Account. Which statement is correct?","The link to the main wallet is broken, but the account's balances and positions are public","Everything about the account is hidden","The link is visible but the position is hidden","Only the oversight entity can see the position","Shadow Accounts break the link, not the visibility of the account itself."],
+["What is the main trust gap for strkBTC today?","Bitcoin does not verify Starknet proofs, so a federated bridge holds the real BTC","Starknet validators hold the BTC","Bitcoin already verifies STARK proofs","The BTC is burned when shielded","The federation includes Twinstake, NEAR Intents, Luganodes, UTXO and Xverse."],
+["Which is the roadmap path for the strkBTC bridge?","Federation, then a BitVM-style 1-of-N setup, then proofs verified on Bitcoin (possibly needing a soft fork such as OP_CAT)","Proofs on Bitcoin first, then a federation","A federation forever","A 51% miner vote","Each step reduces the trust needed."],
+["According to STRK20's layers of visibility, what does the public see?","Only deposits and withdrawals, plus public state like swap amounts","Every note and balance","Nothing at all","Only the user's own history","Users see their own notes; an oversight entity can decrypt on a mandatory request."],
+["Why does StarkWare say STRK20 is 'not a mixer'?","It is built into the token layer rather than being a separate service","It hides nothing","It mixes only Bitcoin","It runs on Bitcoin directly","STRK20 is a token standard giving ERC-20s a private mode."],
+["Which weak spot did the course name for layered auditability?","Public coverage did not name who operates the oversight function","STARK proofs need a trusted setup","The pool only supports one token","Deposits and withdrawals are hidden","Mandatory disclosure also means privacy is conditional."]
+];
+CH.zano=[
+["Which pairing correctly describes Zano?","Hybrid PoW (ProgPowZ) and PoS, with privacy on by default","Pure PoS with optional privacy","PoW only with optional privacy","A Starknet rollup using STARKs","Zano descends from CryptoNote and is privacy by default."],
+["What did the early-2024 Zarcanum hard fork bring?","Private proof-of-stake and Confidential Assets","Gateway Addresses","General smart contracts","A turnstile","Stakers can stake without revealing the staked amount."],
+["Which timeline of the Gateway exploit is correct?","HF6 Aug 26, first mint Aug 29, second mint Sept 25","First mint Aug 26, HF6 Aug 29, second mint Sept 25","HF6 Sept 25, mints Aug 26 and 29","One mint on Oct 1","About 18.4M ZANO were minted each time, about 36.9M in total."],
+["Why did Zano roll back the chain rather than freeze the fake coins?","Hidden amounts made fake coins hard to spot and impossible to freeze","Regulators ordered the rollback","The fake coins were easy to find but the team chose not to","Rollbacks are automatic in proof of stake","The team judged that rewinding was the only way to restore the intended supply."],
+["A headline claims over $200 million was stolen from Zano. What is the best correction?","It is 36.9M tokens at about $5.50, a paper value from a thin market, and the amount actually taken was not disclosed","It is exact, since exchanges paid out in full","It is too low; losses were billions","It was in fUSD only","Separate paper value from real loss."],
+["Which claim about Zano did the course say to verify on its own docs?","Whether Zano has general smart contracts","That fees are burned","That it launched in 2019","That it is a CryptoNote descendant","The FAQ says no general smart contracts, but one article mentioned Zano Smart Contracts."],
+["What was a real cost of the rollback?","Legitimate transactions, staking rewards and mined blocks from about a month vanished","Users lost their seed phrases","The privacy features were disabled permanently","ZANO's supply was doubled","The team admitted the rollback costs trust."],
+["Which describes ZANO's supply design?","Tail emission of 1 ZANO per block, fees burned, 20% premine for development","A hard cap of 21 million","A fixed 24 billion","Inflation capped at 1.6%","Circulating supply was about 15.3M in mid-2026."]
+];
+CH.midnight=[
+["Which statement about NIGHT and DUST is correct?","NIGHT is public with a fixed 24B supply; DUST is shielded, non-transferable fee fuel generated by holding NIGHT","NIGHT is shielded and DUST is public","Both are freely transferable","DUST has a fixed 24B supply","DUST can be delegated to sponsor fees but cannot be sent."],
+["Someone holds 100 NIGHT. What is the DUST cap and roughly how long does it take to fill?","500 DUST in about a week","100 DUST in a day","5 DUST in a week","500 DUST instantly","The cap is 5 DUST per NIGHT and fills in about a week, around 71 DUST a day."],
+["What happens to DUST linked to your NIGHT if you move that NIGHT?","It decays toward zero","It doubles","It converts to ADA","It is sent to the new address","DUST decays when the NIGHT it came from moves."],
+["Which statement about NIGHT distribution is correct?","The Foundation plus TGE Ltd hold about 50.25% with no lock","The Glacier Drop holds half of supply","The Reserve is unlocked and tradable","Treasury holds 35%","8.40B plus 3.66B equals 12.06B, or 50.25% of 24B."],
+["What went wrong in the Wanchain bridge exploit?","A TreasuryCheck function joined 14 variable-length fields without separators or length markers, so a signature could be reused for a different payout","A private key leaked from a developer laptop","A bug in the Compact language","A DUST decay bug","BlockSec's Phalcon team described the flaw."],
+["Why is it wrong to say Midnight's regulator viewing keys are already live?","They are planned for Q1 2027","They launched with mainnet on March 30, 2026","They were shut down on Oct 9, 2026","They are only on the BSC token","Today the selective-disclosure story is partly a promise."],
+["Which phase of Midnight's roadmap is current in the course?","Kūkolu, the federated mainnet period","Hilo","Mōhalu","Hua","Hilo is complete, Mōhalu is delayed to Q1 2027 and Hua is 2027 or later."],
+["Daily transactions rose from 128 to 47,714 in a month. What is the best interpretation?","A huge percent gain from a tiny base that may include app-driven or test activity","Proof of millions of real users","Proof that the price will rise","A sign DUST is broken","Read numbers with their base and source."]
+];
+CH.wrap=[
+["Which ranking of trust models matches the course, from math-only to heaviest assumptions?","Zcash (math), Starknet (math plus bridge or oversight), Midnight (math plus operators), NEAR (hardware plus operators)","NEAR, Midnight, Starknet, Zcash","Zcash, NEAR, Starknet, Midnight","Midnight, Zcash, NEAR, Starknet","The course notes it is a simplification, because even math-only systems depend on correct code."],
+["Which two projects had serious supply-integrity bugs within about three months?","Zcash and Zano","Zcash and Starknet","NEAR and Midnight","Starknet and Zano","The Orchard bug (May 29) and the Zano Gateway exploit (Aug 29)."],
+["A headline says a private DeFi platform hit $30B in volume. Which question best exposes how misleading that may be?","Is that cumulative or daily, and is it volume or revenue?","What color is the logo?","Who is on the team page?","Is the token on a stock exchange?","NEAR Intents' $29 to $30B was cumulative across all swaps, and the confidential share is a smaller slice."],
+["Which connection between projects does the course state?","NEAR Intents is a member of the group guarding Starknet's strkBTC bridge","Midnight's CEO founded Zano","Zcash runs on Starknet","Zano is an L2 on NEAR","These projects overlap more than their marketing suggests."],
+["When do the EU anti-money-laundering rules described in the course begin?","July 10, 2027","July 10, 2026","January 1, 2026","December 4, 2026","They would bar regulated crypto firms from handling anonymity-enhancing coins."],
+["Which is a red flag named in the due-diligence checklist?","Roadmap dates that keep sliding","A public audit report","A fee burn","A long track record","Midnight's Q3 2026 to 2027 move is the example."],
+["What does 'soundness' promise in a zero-knowledge system?","A false statement cannot be proven","Secrets stay hidden","Proofs are small","No setup ceremony is needed","Zero-knowledge is about secrets; soundness is about honesty of the proof."],
+["How does a viewing key differ from a spending key?","It lets a chosen person read chosen transactions but not spend","It lets the holder spend but not read","It replaces the seed phrase","It is needed to mine","This is how projects try to offer privacy and compliance."]
+];
+
+var LABQ=[
+["A designer wants clients not to see what other clients paid her. Which watcher is her main concern?","Counterparties and the curious public","Authorities and auditors","Chip makers","Bridge operators","Her risk is what each client can read from a shared public address."],
+["A DAO treasurer must hide the budget from the public but show books to the community. Which pattern fits best?","Selective disclosure or viewing keys","Hide everything from everyone","Show everything publicly","Use only transparent addresses","The need is hidden from the public, visible to chosen parties."],
+["A fund fears front-running and MEV on a large buy. Which feature targets that threat?","Hiding the order until it is filled, as Confidential Intents does","A DUST fee sponsorship","A ring of 16 decoys","Unified Addresses","The trade-off is trusting permissioned operators and hardware in Phase 0."],
+["Which statement correctly uses the idea 'private from someone'?","A NEAR confidential swap is private from the public, but not from the operators of the private shard","A NEAR confidential swap is private from everyone","Zcash shielded data is hidden even from holders of its viewing key","Midnight hides everything from the app developer","Privacy always has a name after it."],
+["Which list correctly names kinds of trust in the trust ladder?","Math and code, hardware, operators, a disclosure party, team judgment","Only math and hardware","Price, volume, fees and supply","Miners, nodes, wallets and exchanges","Each kind has its own failure mode."],
+["Wanchain used a threshold-signature relayer system, yet funds were drained. What does that show?","A group trust model can still fail because of code, such as how a signed message is encoded","Threshold signatures are always broken","The group colluded","Cardano is unsafe","The flaw was the TreasuryCheck encoding, not the group itself."],
+["Which upgrade reduces the bridge trust needed for strkBTC from 'most of a group must be honest' to a weaker assumption?","A BitVM-style 1-of-N setup","A higher fee","A longer lock period","A new wallet app","1-of-N means one honest, watching member keeps the system safe."],
+["What does an Intel Trust Authority attestation on NEAR AI Cloud change?","You no longer rely only on NEAR's word, but you still rely on Intel","It removes all trust","It makes prompts public","It replaces TEEs with ring signatures","TEEs move trust from the operator to the operator plus the chip maker."],
+["A pool hides everything inside. Someone deposits exactly 1,000 tokens at 2:00 pm and 1,000 leave seven minutes later. What does this show?","Matching size and timing can let observers guess a link even when the middle is hidden","The pool is broken","Nullifiers failed","The anonymity set is infinite","Edges and timing leak more than the cryptography does."],
+["Why is one shared privacy pool usually better than many small siloed pools?","Everyone hides in the same, larger crowd","Proofs are cheaper","It removes deposits and withdrawals","It avoids all audits","STRK20 uses a single Starknet Privacy Pool for every token."],
+["A project boasts '1 million private transactions.' Which follow-up is most useful?","How big is the crowd, and who are the users versus bots or tests?","What color is the logo?","How many chains are supported?","Is the token on Cardano?","Transaction counts say little about the anonymity set."],
+["What best distinguishes the Orchard bug, the Zano exploit and the Wanchain exploit in terms of code age?","Orchard sat in live code about four years; Zano's feature broke within days; Wanchain's bridge was exploited about seven months after launch","All three were brand new","All three were over four years old","None involved code","Orchard 2022 to 2026, Gateway Aug 2026, Wanchain Dec 2025 to July 2026."],
+["Which pair is correctly matched with a response?","Orchard: emergency soft fork then NU6.2; Zano: restart from block 3,833,000","Orchard: rollback; Zano: soft fork","Orchard: no response; Zano: no response","Both: shut down permanently","Each response matched its problem."],
+["Which statement correctly handles the conflicting Wanchain loss figures (about 515M versus 290M NIGHT)?","Report a range, note the disagreement and wait for a post-mortem","Pick the larger one","Pick the smaller one","Average and call it exact","At about $0.0186 that is roughly $5 to $10 million."],
+["36.9 million ZANO at about $5.50 is closest to what paper value?","About $203 million","About $20 million","About $2 billion","About $2 million","36.9 multiplied by 5.5 is about 203."],
+["If supply is about 1.28 billion NEAR, about how many NEAR a year is a 1.6% maximum issuance?","About 20 million","About 2 million","About 200 million","About 64 million","1.28 billion multiplied by 0.016 is about 20.5 million. It is a maximum."],
+["What does 'conditional privacy' mean for an oversight-entity design like STRK20?","Hidden from the public, but openable when disclosure is mandatory","Hidden from everyone forever","Visible to everyone","Hidden only on weekends","The question to ask is who decides when data may be opened."],
+["Which pair of questions separates marketing from substance about disclosure?","Who can see in principle, and who decides when they may?","How big is the logo, and how many followers?","What is the price, and what is the volume?","What is the ticker, and what is the color?","Marketing usually answers only the first."],
+["Why does the course say 'Is Midnight compliant?' deserves a layered answer?","The design points toward compliance, viewing keys are planned for Q1 2027, and the legal question is open","It is fully compliant today","It is illegal everywhere","It has no disclosure features","A careful answer is stronger than yes or no."],
+["Which of these is NOT one of the five labels to attach to a number?","What color the chart is","What it counts","Over what period","From what base","The five are what, period, base, source and date."],
+["Which statement about 'trustless' marketing is best?","Count every party and component that must stay honest before accepting the word","Trustless means no trust at all","Trustless systems cannot fail","Trustless means audited","Even math-only systems depend on correct code."],
+["A friend sends a link to a 'NIGHT' token on BSC. What is the best first step?","Verify the contract address on official Midnight pages","Buy quickly before the price moves","Trust it because a friend sent it","Swap half of it","Many look-alike NIGHT tokens exist on BSC."],
+["Which concern most directly applies to 'private Bitcoin, no trust needed' on a layer-2?","Bitcoin does not verify the layer-2's proofs, so a bridge must be trusted","Bitcoin has no addresses","Layer-2s cannot use proofs","Proofs are always public","If the bridge fails, the wrapped coin can lose its backing."],
+["What is the best summary of the course's final method?","Name the watcher, ask the four questions, count what must stay honest, find the edges, check the numbers and check what is live","Pick the cheapest token","Follow the loudest thread","Trust the biggest brand","Privacy is a set of trade-offs, not a switch."]
+];
+
+var FB=[];
+/* ---- Foundations ---- */
+FB.push(
+["Which of these is described as 'front-running'?","Jumping in line ahead of someone's visible trade to profit from it","Hiding a trade from everyone","Splitting an order into many small ones","Paying fees in a private token","Bots can copy or front-run big visible buyers on public chains."],
+["Which kind of person is NOT one of the four hurt by public ledgers in the course?","Validators who earn staking rewards","Everyday users","Businesses","People at physical risk","The four are everyday users, businesses, traders and funds, and people at physical risk."],
+["The CertiK figure in the course counted 34 of what in early 2026?","Wrench attacks, up 41%","Bridge exploits","Exchange hacks","Phishing sites","Wrench attacks are physical attacks to force someone to hand over crypto."],
+["Which statement about zk-STARKs is correct?","They need no trusted setup and rely on hash functions, but their proofs are bigger","They need a trusted setup and have tiny proofs","They hide metadata automatically","They are used by Zcash's Orchard pool","Starknet is built on STARKs."],
+["What was the original problem with some older SNARKs?","They needed a one-time trusted setup ceremony whose secret leftovers had to be destroyed","They could not hide amounts","They were too large to verify","They required ring signatures","Halo 2 removed that need for Orchard."],
+["Which tool does the course say bridges often use so no single party holds a whole key?","Multi-party computation (MPC)","Ring signatures","Stealth addresses","Viewing keys","MPC lets several parties compute while each keeps its own piece secret."],
+["Which row of the course's toolkit table is correct?","Stealth addresses hide the receiver trail","Ring signatures hide the receiver trail","TEEs hide which input is real","Viewing keys hide everything permanently","Stealth addresses create a fresh one-time address for every payment."],
+["Which project in the course uses privacy that is on by default on its own chain?","Zano","Zcash","Starknet","NEAR","Zcash is optional; Starknet and NEAR add privacy on top of public chains."],
+["Which is one of the four questions the course asks of every project?","Who is able to see the data?","What is the logo?","How many exchanges list it?","What is its all-time high?","The four: what is hidden, optional or default, who can see, what could go wrong."],
+["Which mixing mistake can unmask you even with good technology?","Moving coins from public to private and back at the same size and time","Using a long password","Using a hardware wallet","Updating your wallet","Observers can guess the link from matching size and timing."],
+["What did the course say about the EU's July 10, 2027 rules?","Check the exact scope before relying on it, since the detail came from Midnight coverage","They are final and apply to every wallet","They only apply to Bitcoin","They were cancelled","The course flagged the source and scope."],
+["What is the 'compliant privacy' idea?","Strong privacy for ordinary users plus a controlled way to open the books for regulators","Privacy only for banks","No privacy at all","Privacy that needs no code","Newer projects stress this idea."]
+);
+/* ---- Zcash ---- */
+FB.push(
+["What was the 2013 research design behind Zcash called?","Zerocash, from Johns Hopkins researchers","Zerocoin only","CryptoNote","Kachina","Zerocash followed an earlier idea called Zerocoin."],
+["Which upgrade let phones handle shielded transactions quickly in October 2018?","Sapling","Sprout","Orchard","Heartwood","Sapling made shielded transactions fast and cheap enough for phones."],
+["What replaced the founders' reward with a four-year Development Fund?","Canopy (2020)","NU6","NU7","Sapling","Canopy also brought the first halving."],
+["Which statement about Unified Addresses is correct?","They bundle several address types so a wallet can use the most private pool automatically","They replace shielded pools","They are transparent only","They are needed for mining","Introduced with NU5 and Orchard."],
+["What do Zcash's Equihash and 21 million cap resemble?","Bitcoin in spirit: proof of work and a fixed cap","Ethereum's proof of stake","Monero's tail emission","Starknet's rollup","Zcash is a Bitcoin-style chain with a halving about every four years."],
+["When is the next Zcash halving expected, and what will the block reward be?","November 2028, 0.78125 ZEC","November 2026, 1.5625 ZEC","November 2030, 0.39 ZEC","2027, 3.125 ZEC","The schedule and daily issuance stay the same after NU7."],
+["Which pool held the vast majority of shielded ZEC in late 2025?","Orchard, with more than 4 million ZEC","Sprout","Sapling","Zcash has no pools","Sprout held only about 25,591 ZEC, around 0.2% of supply."],
+["What does the turnstile rule do?","Stops coins leaving a pool beyond what entered it","Counts shielded coins exactly","Stops mining","Hides sender and receiver","It protects total supply even if a hidden bug creates fake value."],
+["Which wallet was renamed in February 2026 after a team split?","Zashi became Zodl","Zodl became Zashi","Lace became Leodex","Meteor became Ready","ZODL formed from the former ECC engineering team."],
+["Which firm reported shielded ZEC support on Ledger devices in mid-September 2026?","Vizor, per one report","Intel","Paradigm","Grayscale","Ledger Wallet added support on Sept 23, 2026."],
+["Roughly how much did ZODL raise in seed funding on March 9, 2026?","More than $25 million","About $2.5 million","About $250 million","Nothing","Investors included Paradigm, a16z crypto, Winklevoss Capital and Coinbase Ventures."],
+["Which group maintains the Zebra node software?","The Zcash Foundation","Shielded Labs","ZODL","Zcash Community Grants","Shielded Labs builds Crosslink."],
+["What is Crosslink?","A hybrid proof-of-work and proof-of-stake design by Shielded Labs","A wallet","A bridge to Bitcoin","A private DEX","It was on the roadmap with audits reserved for 2026."],
+["What is Project Tachyon aiming to do?","Scale shielded payments toward thousands of transactions per second with recursive proofs and oblivious synchronization","Add smart contracts","Replace Halo 2 with STARKs","Shut down transparent addresses","It is led by Sean Bowe."],
+["Which statement about Zcash Shielded Assets (ZSA) is best?","They were demoed end to end in April 2026, but status must be checked before assuming they are live","They have been live since 2016","They were cancelled","They exist only on NEAR","Roadmaps slip; planned is not live."],
+["Who found the Orchard flaw, and with what help?","Taylor Hornby, engaged by Shielded Labs, using an AI auditing agent","A hacker who stole funds","The ECC board","A Starknet team","The bug had been live since May 31, 2022."],
+["What two promises must a zero-knowledge system keep?","Zero-knowledge and soundness","Speed and cost","Optional and default","Public and private","A soundness bug lets someone prove something false."],
+["What happened to ZEC price in the Orchard scare?","It fell about 30% to 50% with over $100 million in liquidations, then rebounded about 42%","It rose immediately","It was unchanged","It fell to zero","Sources differ slightly on exact dates and numbers."],
+["Which lesson about the Orchard bug appears in the course?","AI tools now find deep bugs, which cuts both ways for defenders and attackers","AI cannot read cryptography","Bugs are always found in weeks","Turnstiles are useless","Also: hidden ledgers are harder to audit."],
+["What did Galaxy research report about ZEC in November 2025?","Up about 700% since September and past Monero in market value","Down 700%","Delisted everywhere","Equal to Bitcoin","Hyperliquid ZEC perps had about $115M open interest."],
+["After NU7, roughly what happened to ZEC?","It fell about 14% and slipped to around #11 by market value in early November 2026","It doubled","It was removed from exchanges","It became #1","Profit taking, liquidations and Grayscale trust outflows were reasons."],
+["Why does the course prefer shielded share of supply over price as a privacy signal?","It reflects real use of the private pools","It measures trading volume","It includes futures","It is always exact","Trackers disagree, so it is an estimate."]
+);
+/* ---- NEAR ---- */
+FB.push(
+["Who started NEAR?","Illia Polosukhin and Alex Skidanov","Charles Hoskinson","Eli Ben-Sasson","Zooko Wilcox","Polosukhin co-authored the 'Attention Is All You Need' paper."],
+["What did NEAR's v2.13 upgrade add?","Automatic shard splitting and post-quantum signature keys (ML-DSA-65)","Halo 2 proofs","Ring signatures","A privacy pool","Sharding splits the work across many pieces."],
+["What is a solver in NEAR Intents?","A market maker or bot that competes to fill an intent","A validator","A hardware module","A wallet","The best quote wins."],
+["Which flow describes a NEAR Intents swap?","Deposit on the source chain, intent posted, solvers compete, winner delivers on the destination chain","Mine a block, then swap","Shield, then withdraw","Sign a ring","A smart contract on NEAR tracks and settles."],
+["Which fact about Intents volume is correct?","Cumulative volume passed $20B in June 2026 and about $29 to $30B by late September","Cumulative volume was $5B in September 2026","Weekly volume was $29B","It never passed $10B","Growth path: $5B (Nov 2025), $10B (Jan 2026), $20B+ (June 2026)."],
+["Which app did NEAR launch on Feb 23, 2026?","The near.com super-app","IronClaw only","Rhea Lend","A hardware wallet","It gives swaps, payments and trading in one place."],
+["What was ZEC's share of Intents volume in Q4 2025?","About 20%","About 2%","About 90%","None","The Zcash rally pulled attention to NEAR Intents."],
+["How did the course describe the NEAR to ZEC price correlation?","As high as about 0.77 over 30 days, then it loosened after May 11","Always exactly 1","Always zero","Negative","Bitwise's analyst called them complements."],
+["Which event triggered the first NEAR@3.33 snapshot?","Confidential TVL passing more than $70M","A hard fork","A Zcash halving","An ETF listing","333,333 milestone tokens unlock when the 3-day VWAP reaches $3.33."],
+["What did the Sept 17, 2026 expansion make confidential by default?","Perps deposits and withdrawals on near.com","All NEAR transfers","Staking","DeFi lending","It hides the link between your funding wallet and your Hyperliquid account."],
+["What is IronClaw?","An open-source agent runtime in Rust that runs inside encrypted TEEs","A privacy coin","A bridge","A wallet","It launched Feb 23, 2026."],
+["What does the Confidential GPU Marketplace provide?","TEE-secured compute with hardware-signed attestations in under 30 seconds","Free tokens","A bridge to Zcash","Private lending","Customers can pay in NEAR or USDC."],
+["How did the course say to treat NEAR AI's token-demand claims?","As a plan more than a proven number until you see revenue data","As proven revenue","As guaranteed","As irrelevant","In July 2026 NEAR AI announced staking-based payments."],
+["What was NEAR's inflation after the October 2025 change?","About 2.5%, halved from about 5%","About 25%","About 0.25%","Zero","This cut new supply from about 64M to about 32M NEAR a year."],
+["What did HSP-029 approve on Nov 2, 2026?","Cutting maximum annual issuance from 2.5% to 1.6%","Doubling issuance","A hard fork","A Zcash swap","House of Stake approved it."],
+["Which is NEAR's leading DeFi hub in the course?","Rhea Finance, formed from Ref Finance and Burrow","Ekubo","Vesu","Minswap","About $236M TVL in Nov 2026 per DefiLlama."],
+["What happened to NEAR's stablecoin USN?","It was wound down","It became a privacy coin","It launched on Zcash","It was audited","NEAR's DeFi peaked near $481M in 2022."],
+["What price range did the course give for NEAR?","About $5.06 in late September 2026, after a low near $0.84 in February and a 2022 high of $20.44","$100 in 2026","Always $1","$0.01 to $0.02","Derivatives open interest rose from about $116M to $333M."],
+["Which is a risk of NEAR's confidential layer?","Trusted hardware and permissioned operators","A trusted setup ceremony","Ring size","A tail emission","Also bridge and solver risk."],
+["Which statement about NEAR's post-quantum plan is correct?","The May 2026 plan was a roadmap item, not a shipped fix for everything","It was fully shipped","It was cancelled","It replaced all keys","Always separate roadmap from shipped."],
+["Which Intel partnership did NEAR AI Cloud add on Aug 12, 2026?","Intel Trust Authority for independent attestation","Intel Ledger","Intel Foundry","Intel Mining","Intel signs a proof that the job ran in a genuine secure environment."]
+);
+
+/* ---- Starknet ---- */
+FB.push(
+["Which prover is built to generate proofs fast, including on user devices?","S-two","Halo 2","Kachina","CLSAG","Starknet uses STARK proofs generated by its S-two prover."],
+["Why does account abstraction help Starknet add private flows?","Wallets can add features without users installing a new wallet","It removes the need for proofs","It hides the oracle","It replaces the sequencer","Starknet accounts are smart accounts."],
+["Which launch-post figure did the course cite for shielded transactions?","About 4 STRK per transaction","About 400 STRK","Free","About 0.0004 STRK","Using your existing signing key through account abstraction."],
+["Which partner routes trades across venues and pays gas through a paymaster?","avnu","Ekubo","Vesu","Endur","A paymaster can hide who pays fees."],
+["Which partner is the main DEX where private swaps settle against public pools?","Ekubo","Vesu","Endur","Minswap","The swap affects public pool state."],
+["Which partner provides lending, with private lending framed as a first-phase path?","Vesu","avnu","Ekubo","Atomiq","Vesu also hosted the first Shadow Accounts integration."],
+["What does Endur do with strkBTC?","Liquid staking that creates xstrkBTC","Lending","Routing","Bridging to Zcash","It also does liquid staking in general."],
+["What were the first Shadow Accounts tied to?","A Vesu Prime vSTRK vault, with Wallet API 0.10.4 and starknet.js 10.8.0","A Zcash vault","A NEAR shard","A Midnight contract","Shadow Accounts launched Oct 13, 2026."],
+["Which bridge routes were named for strkBTC?","strkbtc.io (Atomiq), atomiq.exchange and Garden Finance","Wanchain and LayerZero","SimpleSwap and Minswap","Rabby and Phantom","Wallets named were Xverse and Ready."],
+["Which fact about strkBTC's date is correct?","Unveiled Feb 26, 2026 and live May 12, 2026","Unveiled June 9 and live Oct 13","Live Feb 26 and unveiled May 12","Live Dec 4, 2025","STRK20 mainnet came June 9."],
+["How does strkBTC's compliance design work?","Encrypted viewing keys registered with a threshold-controlled auditor, scoped unshielding on lawful request, and asset screening","No disclosure is possible","Public keys only","Users hold all disclosure rights","The team also lists quantum-resistance research."],
+["Which latency claim did Starknet cite?","About 2 seconds improving to about 500 ms","About 2 days to 2 hours","About 10 minutes to 1 minute","No claim","The course notes these are the team's numbers."],
+["Which risk did the course attach to the sequencer?","Layer-2s depend on a small set of block producers; Starknet had a brief mainnet outage","Sequencers are fully decentralized","Sequencers hold your seed phrase","Sequencers set Bitcoin fees","A post-mortem was published."],
+["What did StarkWare reportedly consider in October 2026 because of the quantum threat?","Turning Starknet into an L1","Shutting down","Merging with Zcash","Ending STRK20","The research is ongoing."],
+["Which competitors did the course list for Starknet privacy?","Aztec, RAILGUN, Zama and Solana confidential transfers","Bitcoin and Litecoin","Cardano and Polkadot only","Ripple and Stellar only","They target the same users."],
+["How is RAILGUN described versus Starknet's private swaps?","Trades are visible","Everything is hidden","It uses ring signatures","It runs on Zcash","The course lists it as a competitor."],
+["Which question is on the course's list for any 'private' feature?","Is the pool shared or siloed? Bigger is better.","What font does it use?","Does it have a mascot?","Is it listed on every exchange?","Also: what is visible at the edges, who holds disclosure keys, what if the bridge fails, are audits public."],
+["Starknet's CEO believes zero-knowledge tools could help regulators do what?","Act in a more targeted way instead of banning whole categories","Ban all privacy tools","Replace banks","Avoid the law","He is Eli Ben-Sasson, a Zcash co-founder."],
+["Which statement about the Starknet privacy pool is true?","Deposits and withdrawals are public; transfers inside hide sender, recipient and amount","Everything including deposits is hidden","Only amounts are hidden","Only the sender is hidden","Shield and unshield are both visible."],
+["Why can linking attacks target Starknet's pool?","Public deposit and withdraw events can be matched by timing and size","Proofs are leaked","The pool has no nullifiers","The seed phrase is public","The course lists public edges as a risk."],
+["What does STRK20 let any ERC-20 token have?","A private mode through a shared privacy pool","A new consensus","A new halving","Proof-of-work","It is a token standard."]
+);
+/* ---- Zano ---- */
+FB.push(
+["Who created Zano, and what earlier project shaped it?","A developer known as Andre, who earlier built Boolberry","Satoshi Nakamoto","Vitalik Buterin","Zooko Wilcox","He was one of the people behind the original CryptoNote protocol."],
+["Which firm audited Zano's d/v-CLSAG ring signatures?","Cypher Stack","Trail of Bits","BlockSec","CertiK","It is an improved design based on Monero's d-CLSAG."],
+["How does Zano differ from Monero in the course?","Zano has a base coin plus a system for many private tokens","Zano has no privacy","Zano uses SNARKs only","Zano is an Ethereum L2","Monero is a single coin."],
+["What does a Confidential Asset inherit on Zano?","Hidden amounts, hidden addresses and hidden asset type","Only hidden amounts","Public balances","Smart contracts","About 750 assets had been created by the time of the research."],
+["What was the reported cost to create a Confidential Asset?","About 0.01 ZANO and about a minute","About 1,000 ZANO","A hardware wallet","A vote","About seven euro cents at the time."],
+["What is FUSD on Zano?","Freedom Dollar, a private dollar-style token used at the Porcupine Festival","A Bitcoin wrapper","A bridge","A validator","It is a Confidential Asset."],
+["Which Zano tool is a marketplace with no registration using Ionic Swaps?","Zano Trade","Zano Companion","Obscura","Confidential Layer","Orders are matched on-chain."],
+["What is Obscura?","Privacy-first NFTs on Zano","A wallet","A bridge","A DEX","The Confidential Layer is a non-custodial bridge idea."],
+["Which payment news did the course mention for June 3, 2026?","Bitcoin.com Checkout listed ZANO and fUSD","Zano joined Visa","Zano listed on every exchange","Zano was delisted","The Zeek project linked Zano to a Mastercard-network debit card."],
+["How does on-chain voting work on Zano?","Staked coins count as votes","Miners vote","Developers vote","Exchanges vote","One example decided whether to whitelist assets."],
+["What did the team claim about top-tier listing costs?","Between about €500,000 and €1 million, unconfirmed independently","They are free","About €50","Always paid by exchanges","Treat it as a claim."],
+["Which is the correct ZANO fee behavior?","Fees are paid in ZANO and burned","Fees are paid in BTC","Fees go to a company","There are no fees","Burned fees permanently leave supply."],
+["What did the team claim about staking?","Roughly 70 to 80% of supply was staked","About 5%","None","100%","The course lists it as a claim to verify."],
+["What was ZANO's all-time high and when?","$17.81 on January 7, 2025","$855 in 2018","$1,000 in 2026","$0.01","Around $7 to $10 in Feb to March 2026."],
+["Why is thin liquidity a risk for Zano?","Daily volume was only about $1.3M in early June 2026, so the price can gap quickly","Volume was $1.3B","There is no price","Liquidity is guaranteed","A paper-value headline can overstate any loss."],
+["What did HF6's Gateway Addresses aim to do?","Make exchanges, bridges and payment processors easier to support with account-style balances while keeping privacy","Remove privacy","Add smart contracts","Launch NFTs","Hard Fork 6 activated Aug 26, 2026 at block 3,833,000."],
+["What did the attacker pay to set up the exploit?","About 100 ZANO (about $553)","About $200 million","About 36.9M ZANO","Nothing","The post-mortem on Oct 1 to 2 confirmed two minting events."],
+["Which security claim did the Zano team make after the exploit?","Wallet spend keys and the network's privacy features stayed secure","All user data was lost","Privacy was broken","Keys were leaked","The flaw was in validation of Gateway Address logic."],
+["What did the original Hard Fork 7 plan describe?","A move to full proof-of-stake with about 22-second blocks and under 1-minute finality, targeted for Q3 2026","The Gateway launch","A Zcash merge","A new coin","After the exploit the name was also used for the restart, so status is unclear."],
+["Which Zano claim did the course say conflicts with FAQ language?","The mention of Zano Smart Contracts in one article","Fee burning","Hidden amounts","Zarcanum date","The official FAQ says no general smart contracts."]
+);
+/* ---- Midnight (first part) ---- */
+FB.push(
+["Which company built Midnight, and who is its public face?","Input Output Global (IOG), with Charles Hoskinson","StarkWare, with Eli Ben-Sasson","ECC, with Zooko Wilcox","NEAR, with Illia Polosukhin","Midnight began as a Cardano partner chain."],
+["What research paper is Midnight's design based on?","Kachina, from 2020","Zerocash","CryptoNote","Attention Is All You Need","It describes the public and private state split."],
+["What does Midnight's local proof server do?","Creates a zk-SNARK on your machine so only the proof, not your data, goes on-chain","Mines blocks","Holds your NIGHT","Bridges to BSC","Private state stays on your device."],
+["What is Compact?","Midnight's TypeScript-based smart-contract language","A wallet","A bridge","A fee token","Developers choose which fields are public, private or disclosed."],
+["Which framework is Midnight built with, and which mechanisms handle blocks?","Substrate; AURA produces and GRANDPA finalizes","Cosmos SDK; Tendermint","Bitcoin Core; PoW","Starknet; STARKs","Substrate is also used by Polkadot."],
+["Which description of Midnight's ledger is correct?","Public state is UTXO-style; private execution is account-style on the user's device","All state is public","All state is private","It is an Ethereum L2","The proof shows the rules were followed."],
+["What problems does Midnight's marketing target?","Private DeFi, identity and KYC checks, healthcare data, voting and supply chains","Mining only","Only memes","Only Bitcoin payments","One CoinGecko guide was sponsored, so it is promotional."],
+["What makes DUST useful for apps?","It can be delegated so an app pays fees for its users","It can be sold on exchanges","It is public","It is proof of work","Sponsored fees make an app feel free."],
+["Roughly what share of the NIGHT distribution targeted Cardano holders?","About half","About 5%","About 90%","None","Roughly 20% of Glacier Drop targeted Bitcoin holders."],
+["How many ecosystems were eligible for the Glacier Drop?","Eight: ADA, BTC, ETH, SOL, XRP, BNB, AVAX and BAT","Two","Five","Twenty","The Scavenger Mine ran Oct 29 to about Nov 19-20, 2025."]
+);
+
+/* ---- Midnight (second part) ---- */
+FB.push(
+["What fraction of the 24B NIGHT does the Reserve hold, and what is it for?","25% (6.00B), paid out over time as block rewards","35%, unlocked for the Foundation","5%, for treasury","15.25%, for TGE Ltd","Block rewards come only from the Reserve."],
+["What is the Lost-and-Found program?","Extra claims for eligible users who missed the main window, over about five years","A bridge","A staking pool","A bug bounty","One guide put its size at about 252M instead of 192.6M, so allocation details vary by source."],
+["On what dates did NIGHT launch and list?","TGE Dec 4, 2025; listings Dec 9; redemption Dec 10","Mar 30, 2026 for all three","Sept 28, 2026 for all three","Jan 1, 2025","The price peaked near $0.12 in December 2025."],
+["Which pair of dates is correct?","First block Mar 17, 2026; public federated mainnet Mar 30, 2026","First block Dec 4, 2025; mainnet Dec 10, 2025","First block Sept 28; mainnet Oct 9","First block Nov 6; mainnet Nov 16","Open contract deployment came Sept 28, 2026."],
+["Which operators were among Midnight's nine named federated operators?","Worldpay, Bullish, MoneyGram, Pairpoint by Vodafone, eToro, AlphaTON Capital, Google Cloud, Blockdaemon and Shielded Technologies","Coinbase, Binance and Kraken","Only IOG","Visa and Mastercard","Big names add trust but mean the network is not yet decentralized."],
+["Why does the 'hosted indexer shutdown' matter to developers?","They must use Blockfrost or their own indexers after Oct 9, 2026","Their NIGHT was deleted","Fees went to zero","Contracts stopped existing","The hosted indexer and RPC were shut down on Oct 9, 2026."],
+["What did Ledger 9 add on Nov 6, 2026?","Contract-to-contract calls, events, ECDSA, secp256k1 and Keccak","Staking","Viewing keys","Cross-chain bridge","It shipped alongside open deployment progress."],
+["What did Monument Bank discuss according to the course?","Up to £250M of tokenized deposits","A £250 token airdrop","A hack","A merger with Zcash","38 teams took part in a hackathon in Korea."],
+["What was NIGHT's approximate price on Nov 16 and its move that day?","About $0.0445, down 11.7%","About $4.45, up 11.7%","About $0.12, flat","About $0.0001, down 90%","Market cap about $740M, rank around #76."],
+["About what share of NIGHT's supply was circulating?","About 16.6B, or 69.2%","About 2.4B","All 24B","About 1B","Read numbers as snapshots."],
+["Which statement about the Wanchain bridge's design is correct?","It links Cardano and BNB Chain using a threshold-signature relayer system","It uses ring signatures","It is a Starknet rollup","It uses a TEE shard","It launched for NIGHT in December 2025."],
+["Which statement about 'isolated to the bridge' is best?","True for total supply, but holders still felt it in price","False; supply doubled","True and no price impact","False; NIGHT was deleted","NIGHT fell 30% or more then rebounded about 19%."],
+["Which other bridge designs were mentioned?","Nightmode (MPC vault with 7 signatures), Sig Network, and LayerZero/USDCx groundwork","Only Wanchain","Only RAILGUN","Only Garden","Hoskinson urged a move to ZK-based bridge designs."],
+["What does NIGHT staking by Cardano stake pool operators depend on?","A staged move to the BABE mechanism, targeted for Q1 2027","Zcash NU7","Zano HF7","Ledger 9","Mōhalu is delayed to Q1 2027."],
+["What did the course say Midnight's sponsorship dependence could mean?","Heavy dependence on one sponsor group can matter, with reports of about $200M invested and an $85M loan cited","Nothing","The project is free","It is fully decentralized","These are reported figures."],
+["What is the supply overhang tied to Dec 4, 2026?","The last of the four Glacier and Scavenger unlocks","The Zano halving","A Zcash upgrade","NEAR inflation cut","Four 25% unlocks ending Dec 4, 2026."]
+);
+/* ---- Cross-cutting and scenario questions ---- */
+FB.push(
+["A project's private pool was audited before its newest feature shipped. What is the best reading?","The audit does not cover the new feature, which is the riskiest code","The whole system is safe","Audits never matter","The feature is proven","Zano's Gateway Addresses were new and broke within days."],
+["You must hold value in a system with the fewest things that must stay honest. Which course example comes closest to 'math only'?","Zcash shielded pools","NEAR Confidential Intents","Midnight's federation","strkBTC's bridge","The course notes even this depends on correct code."],
+["Which trust assumption best describes Midnight's mainnet today?","Math plus a federation of nine named operators","Hardware only","No assumptions","A bridge only","Decentralization is planned for later phases."],
+["Which statement correctly compares node counts?","Zcash about 100 to 120, Monero about 4,000, Bitcoin about 24,000","Zcash 24,000, Bitcoin 100","All equal","Zcash 4,000 and Monero 120","Fewer nodes can mean less decentralization."],
+["Which two projects both use zk-SNARKs according to the comparison table?","Zcash and Midnight","Zano and NEAR","Starknet and Zano","NEAR and Starknet","Starknet uses STARKs; Zano uses ring signatures."],
+["Which project relies on TEEs for its privacy?","NEAR","Zcash","Zano","Starknet","TEEs protect data during computation."],
+["A news story says a bridge hack was 'isolated' and 'supply unchanged.' What should a careful reader still ask?","Whether the bridged copy lost backing and what holders of that copy lost","Nothing; it is settled","Whether the logo changed","Whether Zcash was affected","Bridged copies add a new trust layer."],
+["Which pair of events happened in the same month?","Zano's HF6 and first mint (Aug) and Intel Trust Authority joining NEAR AI Cloud (Aug 12)","Orchard bug and Wanchain exploit","Midnight mainnet and Zcash NU7","Shadow Accounts and the Zano restart in January","Both are August 2026 events in the timeline."],
+["Which sequence is correct?","Orchard bug found (May 29), Wanchain exploit (July 21), Zano first mint (Aug 29), NU7 activation (Nov 5)","NU7, Wanchain, Orchard, Zano","Zano, Orchard, NU7, Wanchain","Wanchain, NU7, Zano, Orchard","The course's 2026 timeline gives these dates."],
+["Which event happened on September 17, 2026?","NEAR made perps deposits and withdrawals confidential by default","Zano's second mint","Midnight's open deployment","Shadow Accounts","Midnight open deployment was Sept 28; Zano second mint Sept 25."],
+["A thread claims 'privacy coins can't be regulated.' Which course fact most directly complicates that?","Disclosure designs such as viewing keys and oversight entities exist, and exchanges have delisted some privacy coins","No privacy coin was ever delisted","All privacy coins have oversight","Regulators have no rules","Optional-privacy and disclosure designs are built for compliance."],
+["Which statement about 'privacy by trusted hardware vs by math' is correct?","Hardware can be faster to ship but changes who you trust and could expose data if broken","Math always needs hardware","Hardware needs no trust","They are identical","NEAR uses TEEs; Zcash and Starknet use proofs."],
+["Which is a real limit on conclusions drawn from the NEAR ZEC correlation?","It loosened after May 11, so it is not a constant","It stayed 1.0","It was negative","It is exact","The course reports a 30-day figure up to about 0.77."],
+["Which source type should a student treat cautiously?","A sponsored guide or a project's own blog","A public post-mortem","An on-chain explorer","A regulator filing","Sponsored guides and project blogs are not neutral."],
+["Which statement about 'cumulative versus weekly' is correct?","NEAR Intents' $29 to $30B is cumulative, while one September week was near $842M","$842M was cumulative","$29B was weekly","Both were weekly","Cumulative totals grow only upward."],
+["Which red flag appears in the course's due-diligence list?","One team holding most of the unlocked supply","A published audit","A burn","A public post-mortem","Midnight's 50.25% unlocked is the course example."],
+["Which action fits 'verify the contract' best?","Check the contract address on official pages before swapping a lookalike token","Trust the ticker","Ask in a group chat","Skip small swaps","Many look-alike NIGHT tokens exist on BSC."],
+["What distinguishes 'paper value' from 'real loss'?","Paper value is tokens times a price, but a thin market means that much could never be cashed out","They are identical","Real loss is always bigger","Paper value ignores the price","Zano's $200M headline is the example."],
+["Which is a lesson common to the Orchard and Zano cases?","Hidden supply is hard to audit from outside, so safety nets and checks matter","Privacy is impossible","Audits are never useful","Only old code fails","The turnstile limited Orchard; Zano needed a rewind."],
+["Which statement about disclosure is correct?","Zcash viewing keys let you choose whom to give read access, while an oversight entity can open data on a mandatory request","Both are identical","Neither exists","Viewing keys allow spending","Who decides is the key question."],
+["Which trade-off does a federated launch have?","Brand-name operators add trust but the network is easier to pressure and not yet decentralized","They guarantee decentralization","They remove all risk","They are anonymous","Midnight's nine operators are the example."],
+["What does the course say a roadmap item is compared with a shipped feature?","A plan, not a live feature","The same thing","More reliable","Audited","Dates slip often."]
+);
+/* ---- Arithmetic and applied ---- */
+FB.push(
+["Foundation holds 8.40B NIGHT and TGE Ltd 3.66B. What share of the 24B is unlocked in those two?","50.25%","35%","15.25%","25%","12.06 divided by 24 is 0.5025."],
+["300 NIGHT is held. About what is the DUST cap?","1,500 DUST","300 DUST","60 DUST","15,000 DUST","The cap is 5 DUST per NIGHT."],
+["A DUST cap of 1,500 fills in about a week. Roughly how much DUST accrues per day?","About 214","About 1,500","About 21","About 5","1,500 divided by 7 is about 214."],
+["NEAR Intents earned about $3.18M on $1.83B. Which volume would give the same rate if fees were $1.59M?","About $0.915B","About $3.66B","About $1.83B","About $9B","Half the fees at the same rate means half the volume."],
+["A tracker range is 4.41M to 5.12M shielded ZEC. What is the midpoint?","About 4.77M","About 4.41M","About 5.12M","About 9.5M","The average of the two ends."],
+["If 5% inflation was halved and cut new supply from about 64M to about 32M NEAR, which total supply does that imply?","About 1.28B","About 640M","About 3.2B","About 32M","32M divided by 0.025."],
+["Midnight daily transactions rose from 128 to 47,714. Which statement is closest?","About 373 times, from a tiny base","About 37 times","About 3,700 times","About 3 times","47,714 divided by 128 is about 373."],
+["At about $0.0186, 290M NIGHT is closest to what value?","About $5.4M","About $54M","About $540,000","About $0.5B","290M multiplied by 0.0186."],
+["36.9M ZANO at $5.50 compared with a 1.3M daily volume: roughly how many days of total volume is the paper value?","About 150 days","About 1.5 days","About 15 days","About 1,500 days","203M divided by 1.3M is about 156."],
+["A deposit of 1,000 and a withdrawal of 1,000 seven minutes later from a thin pool most clearly illustrates what?","A timing and size matching leak","A soundness bug","A trusted setup","A turnstile","Edges and small crowds leak."],
+["Which is the best single question to ask about the claim '$30B volume'?","Cumulative or per period, and volume or revenue?","Is it on-chain?","Is it round?","Is it in dollars?","Always attach the five labels."],
+["Which pair is correct for Zano: HF6 date and block height?","Aug 26, 2026 at block 3,833,000","Aug 29 at block 2,555,000","Sept 25 at block 3,543,405","Jan 7 at block 3,833,000","The restart also began from block 3,833,000."]
+);
+
+(function(){
+  function mk(r){return Q(r[0],[r[1],r[2],r[3],r[4]],0,r[5]);}
+  var byId={};SECTIONS.forEach(function(s){byId[s.id]=s;});
+  Object.keys(CH).forEach(function(k){CH[k].forEach(function(r){byId[k].quiz.push(mk(r));});});
+  var labSec={id:'lab',short:'Applied Lab',title:'Module 8: Applied Privacy Lab',kicker:'Module 8 · Apply what you learned',parts:LAB_PARTS,quiz:LABQ.map(mk)};
+  var fi=SECTIONS.map(function(s){return s.id;}).indexOf('final');
+  SECTIONS.splice(fi,0,labSec);
+  var fin=byId.final;
+  fin.bank=fin.quiz.concat(FB.map(mk));
+  fin.sample=80;
+  fin.quiz=fin.bank.slice(0,fin.sample);
+  fin.title='Final Exam (80 questions)';
+})();
+var PASS_MODULE=70,PASS_FINAL=75;
+function passMark(id){return id==='final'?PASS_FINAL:PASS_MODULE;}
+function passed(id){var r=P.scores[id];return !!r&&r.pct>=passMark(id);}
+function sampleN(arr,n){var a=arr.slice();for(var x=a.length-1;x>0;x--){var y=Math.floor(Math.random()*(x+1));var t=a[x];a[x]=a[y];a[y]=t;}return a.slice(0,n);}
+
 /* ---------------- STATE ---------------- */
 var P={scores:{},sent:null,name:'',email:''};
 try{var s=localStorage.getItem('bws_privacy_course_v2');if(s)P=JSON.parse(s);}catch(e){}
@@ -2143,7 +2834,7 @@ var cur=0,curPart=0;
 var ids=SECTIONS.map(function(s){return s.id;});
 var lessonIds=ids.filter(function(i){return i!=='final';});
 function letter(p){return p>=90?'A':p>=80?'B':p>=70?'C':p>=60?'D':'F';}
-function allDone(){return ids.every(function(i){return P.scores[i];});}
+function allDone(){return ids.every(function(i){return passed(i);});}
 function overall(){
   var sum=0;lessonIds.forEach(function(i){sum+=(P.scores[i]?P.scores[i].pct:0);});
   var lessonAvg=sum/lessonIds.length;
@@ -2155,10 +2846,10 @@ function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp
 /* ---------------- NAV ---------------- */
 function drawChips(){
   var h='';
-  SECTIONS.forEach(function(s,i){h+='<div class="chip'+(i===cur?' on':'')+(P.scores[s.id]?' done':'')+'" onclick="go('+i+',0)">'+(i+1)+'. '+(s.short||s.title)+'</div>';});
+  SECTIONS.forEach(function(s,i){h+='<div class="chip'+(i===cur?' on':'')+(passed(s.id)?' done':'')+'" onclick="go('+i+',0)">'+(i+1)+'. '+(s.short||s.title)+'</div>';});
   h+='<div class="chip'+(cur===SECTIONS.length?' on':'')+(allDone()?' done':'')+'" onclick="go('+SECTIONS.length+',0)">Certificate</div>';
   document.getElementById('chips').innerHTML=h;
-  var done=ids.filter(function(i){return P.scores[i];}).length;
+  var done=ids.filter(function(i){return passed(i);}).length;
   document.getElementById('barfill').style.width=Math.round(done/ids.length*100)+'%';
   var onChip=document.querySelector('#chips .chip.on');
   if(onChip&&onChip.scrollIntoView){try{onChip.scrollIntoView({inline:'center',block:'nearest'});}catch(e){}}
@@ -2207,7 +2898,7 @@ function renderSection(i){
   h+='<div class="tools"><button class="ghost" onclick="listen()">🔊 Listen to this part</button><button class="ghost" onclick="stopListen()">Stop</button>'+(!last?'<button class="ghost" onclick="toQuiz()">Jump to the quiz</button>':'')+'</div>';
   h+='<div class="card small" style="margin-top:12px"><b>Voice:</b> <select id="vsel" onchange="setVoice(this.value)" style="max-width:100%;padding:6px;background:#16264a;color:#e8ecf4;border:1px solid #243459;border-radius:6px"></select> &nbsp; <b>Speed:</b> <input type="range" min="0.7" max="1.2" step="0.05" value="'+speed+'" oninput="setSpeed(this.value)" style="vertical-align:middle"> <span id="sval">'+speed.toFixed(2)+'x</span><br>Tip: in Microsoft Edge, pick a voice with <b>Natural</b> in its name. They sound far more human than the default.</div>';
   if(last){
-  h+='<div class="quiz" id="quizbox"><h3>'+(s.final?'Final Exam':'Module Quiz')+' · '+s.quiz.length+' questions</h3><p class="small">Read the lessons first. The questions use details from the text. You can retake the quiz to raise your grade.</p><div id="qbox"></div><div id="res"></div></div>';
+  h+='<div class="quiz" id="quizbox"><h3>'+(s.final?'Final Exam':'Module Quiz')+' · '+s.quiz.length+' questions</h3><p class="small">Read the lessons first. The questions use details from the text, and many are real-world scenarios. <b>Pass mark: '+passMark(s.id)+'%.</b> You can retake the quiz to raise your grade.'+(s.bank?' Each attempt draws '+s.sample+' fresh questions at random from a bank of '+s.bank.length+'.':'')+'</p><div id="qbox"></div><div id="res"></div></div>';
   }
   h+='<div class="pager"><button class="ghost" '+((i===0&&curPart===0)?'disabled':'')+' onclick="prev()">← Back</button><button onclick="next()">'+((i===SECTIONS.length-1&&last)?'Certificate →':(last?'Next module →':'Next part →'))+'</button></div>';
   document.getElementById('main').innerHTML=h;
@@ -2217,6 +2908,7 @@ function renderSection(i){
 
 function renderQuiz(i){
   var s=SECTIONS[i];var h='';
+  if(s.bank){s.quiz=sampleN(s.bank,s.sample);}
   s.quiz.forEach(function(q,n){
     h+='<div class="q" id="q'+n+'"><p>'+(n+1)+'. '+q.q+'</p>';
     var order=q.o.map(function(_,k){return k;});
@@ -2246,7 +2938,7 @@ function submitQuiz(i){
   var total=s.quiz.length;var pct=Math.round(correct/total*100);
   P.scores[s.id]={correct:correct,total:total,pct:pct,at:new Date().toISOString()};
   P.sent=null;save();drawChips();
-  document.getElementById('res').innerHTML='<div class="score">Score: '+correct+'/'+total+' ('+pct+'%, '+letter(pct)+')</div><button class="ghost" onclick="renderQuiz('+i+')">Retake quiz</button>';
+  var pm=passMark(s.id);document.getElementById('res').innerHTML='<div class="score">Score: '+correct+'/'+total+' ('+pct+'%, '+letter(pct)+')</div><div class="msg" style="color:'+(pct>=pm?'#3fb97f':'#ff9a98')+'">'+(pct>=pm?'Passed. This module counts toward your certificate.':'Not passed yet. You need '+pm+'% or higher. Review the lessons and retake.')+'</div><button class="ghost" onclick="renderQuiz('+i+')">'+(pct>=pm?'Retake quiz':'Review and retake')+'</button>';
   document.getElementById('res').scrollIntoView();
 }
 
@@ -2301,14 +2993,14 @@ function renderCert(){
   h+='<div class="card"><table><tr><th>Part</th><th>Score</th><th>Grade</th></tr>';
   ids.forEach(function(i){
     var s=SECTIONS[ids.indexOf(i)];var r=P.scores[i];
-    h+='<tr><td>'+s.title+'</td><td>'+(r?r.correct+'/'+r.total+' ('+r.pct+'%)':'Not taken')+'</td><td>'+(r?letter(r.pct):'-')+'</td></tr>';
+    h+='<tr><td>'+s.title+'</td><td>'+(r?r.correct+'/'+r.total+' ('+r.pct+'%)':'Not taken')+'</td><td>'+(r?letter(r.pct)+(r.pct>=passMark(i)?'':' (retake)'):'-')+'</td></tr>';
   });
   h+='</table>';
-  if(allDone()){var o=overall();h+='<div class="score">Overall: '+o+'% ('+letter(o)+')</div><p class="small">Overall = 60% average of the module quizzes + 40% final exam.</p>';}
+  if(allDone()){var o=overall();h+='<div class="score">Overall: '+o+'% ('+letter(o)+')</div><p class="small">Overall = 60% average of the module quizzes + 40% final exam. Pass marks: '+PASS_MODULE+'% on each module quiz and '+PASS_FINAL+'% on the final exam.</p>';}
   h+='</div>';
   if(!allDone()){
-    var left=ids.filter(function(i){return !P.scores[i];}).map(function(i){return SECTIONS[ids.indexOf(i)].title;}).join(', ');
-    h+='<div class="warn"><b>Almost there.</b> Finish these first: '+left+'.</div>';
+    var left=ids.filter(function(i){return !passed(i);}).map(function(i){return SECTIONS[ids.indexOf(i)].title+' (needs '+passMark(i)+'%+)';}).join(', ');
+    h+='<div class="warn"><b>Almost there.</b> Pass these first (retake any quiz below its pass mark): '+left+'.</div>';
   }else{
     h+='<div class="card"><h3 style="margin-top:0">Get your certificate</h3><p>Type your full name and email exactly as you want them. Your certificate will be made, and your section grades and overall grade will be sent to Block Wall Street.</p>';
     h+='<label>Full name</label><input type="text" id="nm" value="'+esc(P.name||'')+'" placeholder="Your full name">';
