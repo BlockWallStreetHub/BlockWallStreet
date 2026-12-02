@@ -24,10 +24,8 @@ ul.chk{list-style:none;padding:0}ul.chk li{padding:6px 0 6px 28px;position:relat
 <h1>Privacy in Crypto: The Deep-Dive Course</h1>
 <p>A full project-by-project breakdown of five networks shaping the privacy narrative: <b>Zcash, NEAR, Starknet, Zano and Midnight</b>. Real history, how the tech works, token design, real exploits, and what can go wrong. Plus a 12-part video wallet walk-through so you can do it yourself.</p>
 <div id="saleBox">
-<div class="price"><span class="now" id="now">$70</span><span class="was" id="was">$125</span><span class="tag" id="tag">BLACK FRIDAY WEEKEND &middot; 44% OFF</span></div>
-<div id="cdWrap"><div class="small" style="margin-top:8px">Sale ends Monday night at 12:00 AM Central</div>
-<div class="cd"><div><b id="cd_d">0</b><span>days</span></div><div><b id="cd_h">0</b><span>hours</span></div><div><b id="cd_m">0</b><span>min</span></div><div><b id="cd_s">0</b><span>sec</span></div></div></div>
-<a class="btn" id="buy" href="#">Get instant access</a>
+<div class="price"><span class="now" id="now">$100</span></div>
+<a class="btn" id="buy" href="https://buy.stripe.com/6oU28t8LK1engTIabe2sM0E">Get instant access</a>
 <p class="small">You get a link by email within minutes. Use it on the website or download your copy. Your place and quiz scores follow you between both.</p>
 </div></div></header>
 <main class="wrap">
@@ -56,23 +54,4 @@ ul.chk{list-style:none;padding:0}ul.chk li{padding:6px 0 6px 28px;position:relat
 <div class="card small"><b>Questions?</b> Email <a href="mailto:blockwallstreet638@gmail.com">blockwallstreet638@gmail.com</a>. Paying with Chime or crypto instead? Email us and we will set up your access by hand.</div>
 </main>
 <footer><div class="wrap">Block Wall Street &middot; Chicago &middot; Educational content only. Not financial, tax or legal advice.</div></footer>
-<script>
-var END=Date.UTC(2026,11,1,6,0,0); /* Dec 1 2026 00:00 Central */
-var SALE='https://buy.stripe.com/cNiaEZ7HG4qz0UK2IM2sM0D?prefilled_promo_code=BFWEEKEND44';
-var FULL='https://buy.stripe.com/cNiaEZ7HG4qz0UK2IM2sM0D';
-function tick(){
-  var left=END-Date.now(),buy=document.getElementById('buy');
-  if(left<=0){
-    document.getElementById('now').textContent='$125';document.getElementById('was').style.display='none';
-    document.getElementById('tag').style.display='none';document.getElementById('cdWrap').style.display='none';
-    buy.href=FULL;return;
-  }
-  buy.href=SALE;
-  var s=Math.floor(left/1000);
-  document.getElementById('cd_d').textContent=Math.floor(s/86400);
-  document.getElementById('cd_h').textContent=Math.floor(s%86400/3600);
-  document.getElementById('cd_m').textContent=Math.floor(s%3600/60);
-  document.getElementById('cd_s').textContent=s%60;
-}
-tick();setInterval(tick,1000);
-</script></body></html>
+</body></html>
