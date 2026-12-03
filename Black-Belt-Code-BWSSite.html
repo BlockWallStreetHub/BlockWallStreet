@@ -99,7 +99,7 @@ textarea{width:100%;min-height:340px;background:#060b1a;color:#d6e6ff;border:0;p
 <body>
 
 <div id="bar" class="bar hidden noprint">
-  <span class="logo">BLACK BELT CODE</span><span class="sp"></span>
+  <a href="index.html" style="color:var(--gold2);text-decoration:none;font-size:.9rem">&larr; Block Wall Street</a><span class="logo">BLACK BELT CODE</span><span class="sp"></span>
   <span class="who" id="who"></span>
   <div class="meter" title="Course progress"><i id="meterfill" style="width:0%"></i></div>
   <button class="btn ghost small" id="mapBtn">DISTRICT MAP</button>
@@ -109,6 +109,7 @@ textarea{width:100%;min-height:340px;background:#060b1a;color:#d6e6ff;border:0;p
 <section id="vTitle" class="title">
   <svg class="sky" id="sky" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
   <div class="box">
+    <p style="margin:0 0 .8rem"><a href="index.html" style="color:var(--gold2);text-decoration:none">&larr; Block Wall Street</a></p>
     <div class="sub">CHICAGO · 1929 · THE FUTURE THAT NEVER WAS</div>
     <h1>BLACK BELT<br>CODE</h1>
     <p>Airships drift over State Street. Brass ledger-machines run the Black Belt's money — and somebody is fixing the books and rigging the Policy Wheel. You're the new Ledger Clerk. Learn <b>real JavaScript</b>, run the numbers, and save the Grand Ledger.</p>
@@ -705,7 +706,7 @@ function execTests(code, helper, tests){
 /* ---------- App ---------- */
 const KEY='bcode-bws-v1';
 const REPORT_EMAIL='blockwallstreet638@gmail.com';
-const W3F_KEY='YOUR_WEB3FORMS_ACCESS_KEY'; // <- paste the Web3Forms access key for blockwallstreet638@gmail.com
+const W3F_KEY='cbde23f6-f617-4b16-953f-7b0aab0e9f58'; // Block Wall Street Web3Forms key
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function fresh(){return {name:'',ch:{},sent:false};}
