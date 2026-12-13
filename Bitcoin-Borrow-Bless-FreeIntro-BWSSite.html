@@ -106,7 +106,7 @@ footer{padding:30px 0 60px;text-align:center;color:var(--mut);font-size:14px;bor
 <li><b>Lesson 2: The History of Collateral.</b> People have been borrowing against valuable things for about 5,000 years. We look at what they used.</li>
 <li><b>Lesson 3: Myth vs Reality.</b> What is true about the wealthy and borrowing, what is exaggerated, and what can go wrong.</li>
 </ul>
-<p>Each lesson ends with a short quiz. Your answers are saved in your browser, and at the end you get a Part 1 grade you can send to Block Wall Street.</p>
+<p>Each lesson ends with a quiz. Your answers are saved in your browser, and at the end you get a Part 1 grade you can send to Block Wall Street.</p>
 <div class="box warn"><b class="t">Important</b>This course is for education. It is not tax, legal or investment advice. Borrowing money always comes with risk, and you can lose money. Tax rules change and are different for every person, so talk to a tax professional before you do anything with real money.</div>
 </div></section>
 
@@ -384,7 +384,16 @@ var LESSONS=[
 {t:'In the story, why did Sell-Sam have to sell about $122,000 to end up with $100,000?',o:['The bank charged him a fee','The asset dropped in price','Part of the sale went to tax on the gain','He wanted extra money'],a:2,w:'Selling creates a taxable gain, so he had to sell more than he needed to cover the tax.'},
 {t:'What is a real cost of borrowing like Borrow-Bea did?',o:['Interest','Capital gains tax on the loan','Losing all her asset right away','Nothing, it is free'],a:0,w:'Interest is the price of the loan. Borrowing is a trade, not free money.'},
 {t:'What does the "stepped-up basis" do?',o:['Raises your loan limit','Resets the heir\'s cost basis to the asset\'s value when the owner passed away','Cancels the loan','Doubles the asset\'s price'],a:1,w:'The new basis can wipe out the old taxable gain for the person who inherits.'},
-{t:'What can happen if your collateral drops a lot in value?',o:['The lender may demand more collateral or sell some of it','The loan becomes free','Your interest rate goes to zero','Nothing at all'],a:0,w:'That is a margin call or liquidation, and it is the main danger of borrowing against assets.'}
+{t:'What can happen if your collateral drops a lot in value?',o:['The lender may demand more collateral or sell some of it','The loan becomes free','Your interest rate goes to zero','Nothing at all'],a:0,w:'That is a margin call or liquidation, and it is the main danger of borrowing against assets.'},
+{t:"What is an unrealized gain?",o:["A gain on something you have not sold yet","A gain that was already taxed","Money borrowed from a bank","A profit you gave away"],a:0,w:"No sale means the gain is only on paper."},
+{t:"You buy a sneaker for $100 and it is now worth $1,000. You have not sold. How much capital gains tax do you generally owe now?",o:["Tax on $1,000","Tax on $100","Tax on $900","$0"],a:3,w:"Tax is generally due when you sell, not while you hold."},
+{t:"What is your cost basis?",o:["The price you originally paid","The loan interest","What it is worth today","The tax rate"],a:0,w:"Your gain is measured from your basis."},
+{t:"You paid $100 and sell for $1,000. What is the taxable gain?",o:["$1,100","$1,000","$100","$900"],a:3,w:"Sale price minus basis: 1,000 minus 100."},
+{t:"Besides the tax bill, what else do you give up when you sell?",o:["Your right to borrow from anyone","Your whole cost basis on other assets","The future growth of what you sold","Your right to ever buy again"],a:2,w:"What you sold can no longer grow for you."},
+{t:"Why is money from a loan generally not taxed as income?",o:["Loans under $1 million are secret","You must pay it back","Banks pay the tax for you","It is a gift"],a:1,w:"A loan is owed, not earned."},
+{t:"Borrow-Bea borrows $100,000 at 6% a year. About how much interest does she pay each year?",o:["$6,000","$600","$100","$60,000"],a:0,w:"6% of $100,000 is $6,000."},
+{t:"What does interest mean?",o:["A tax on gifts","The value of your collateral","The fee for borrowing money","The profit from selling"],a:2,w:"It is the price of using someone else's money."},
+{t:"Who is it that receives the stepped-up basis?",o:["The person who sells it while alive","The person who inherits the asset","The lender","The government"],a:1,w:"The heir's basis resets to the value on the day of death."}
 ]},
 {id:'quiz2',title:'Lesson 2: The History of Collateral',q:[
 {t:'About how long ago do records show people lending against pledged property?',o:['About 100 years ago','About 500 years ago','About 5,000 years ago, in Mesopotamia','Only since Bitcoin'],a:2,w:'Mesopotamian records of grain and silver loans go back around 3000 BC.'},
@@ -392,7 +401,16 @@ var LESSONS=[
 {t:'You borrow $60 against $200 of collateral. What is your LTV?',o:['60%','30%','140%','3%'],a:1,w:'LTV = loan ÷ collateral value = 60 ÷ 200 = 30%.'},
 {t:'Why do lenders lend only part of the collateral\'s value?',o:['They want to be nice','To leave a cushion in case prices fall or a quick sale is needed','Because the law says so for every loan','To lower your taxes'],a:1,w:'That cushion is called a haircut.'},
 {t:'Which are the three tests of good collateral from this lesson?',o:['Pretty, rare, old','Marketable, transferable, legally enforceable','Cheap, small, shiny','Bought, borrowed, sold'],a:1,w:'Can it be sold quickly, moved easily, and claimed under the law?'},
-{t:'What does UCC Article 12 mainly do?',o:['Sets Bitcoin\'s price','Gives clearer legal rules for pledging and enforcing claims on digital assets','Bans crypto loans','Lowers loan interest'],a:1,w:'It creates "controllable electronic records" so digital assets can be more clearly pledged.'}
+{t:'What does UCC Article 12 mainly do?',o:['Sets Bitcoin\'s price','Gives clearer legal rules for pledging and enforcing claims on digital assets','Bans crypto loans','Lowers loan interest'],a:1,w:'It creates "controllable electronic records" so digital assets can be more clearly pledged.'},
+{t:"What is a secured loan?",o:["A loan you never repay","A loan with no interest","A loan backed by collateral","A loan only banks can see"],a:2,w:"The collateral secures it."},
+{t:"Why do credit cards usually charge more interest than car loans?",o:["They are usually unsecured, so the lender takes more risk","The law requires cars to be cheap","Car loans are free","Cards are made of plastic"],a:0,w:"With no collateral, the lender only has your promise."},
+{t:"A pawn shop lends $150 on a $400 guitar. What is the LTV?",o:["37.5%","150%","15%","62.5%"],a:0,w:"150 divided by 400."},
+{t:"What happens at the pawn shop if you do not pay back the loan?",o:["The shop can sell your guitar","Nothing happens","The shop must lend you more","The loan disappears and you keep the guitar"],a:0,w:"Losing the collateral is the cost of default."},
+{t:"What does \"default\" mean?",o:["Paying early","Failing to repay a loan as agreed","Adding more collateral","Selling at a profit"],a:1,w:"Default lets the lender use the collateral."},
+{t:"Where do some of the earliest written records of lending come from?",o:["The 1990s internet","Mesopotamia","Wall Street","Ancient Canada"],a:1,w:"Grain and silver were lent about 3000 BC."},
+{t:"A loan against a portfolio of securities is still called what in parts of Europe?",o:["A Roman loan","A pawn bond","A Texas loan","A Lombard loan"],a:3,w:"The name comes from northern Italian merchant bankers."},
+{t:"Which asset did some Italian banks accept as collateral?",o:["Fresh bread","Concert tickets","Used phone chargers","Wheels of aging Parmigiano Reggiano cheese"],a:3,w:"The cheese gains value as it ages."},
+{t:"\"Can it be sold quickly at a clear price?\" is which test?",o:["Taxable","Transferable","Marketable","Legally enforceable"],a:2,w:"Marketable means easy to sell at a known price."}
 ]},
 {id:'quiz3',title:'Lesson 3: Myth vs Reality',q:[
 {t:'Which statement is true?',o:['A loan is free money','Interest is a real cost of borrowing','You never have to repay a loan against collateral','Tax rules can never change'],a:1,w:'Borrowing costs interest, and the debt must be repaid.'},
@@ -400,7 +418,16 @@ var LESSONS=[
 {t:'Which is a fair criticism of "all rich people live on loans"?',o:['Nobody wealthy ever borrows','Research suggests most wealthy households do not rely mainly on loans','Loans are illegal','Billionaires pay no tax of any kind'],a:1,w:'Some do borrow heavily. Many do not.'},
 {t:'What is a major danger for someone who borrows a lot against stock?',o:['Their interest is always zero','A market crash can force the lender to sell their stock at low prices','They automatically get a tax refund','The stock cannot fall'],a:1,w:'A forced sale at the worst time can lock in a loss.'},
 {t:'For 2026, about how much can one person pass on before federal estate tax applies?',o:['$15 million','$150,000','$1 million','$500 million'],a:0,w:'The 2026 federal exemption is $15 million per person. Some states, like Illinois, start lower.'},
-{t:'Why should you not build a plan that only works if the tax law never changes?',o:['Lawmakers can change tax rules','Taxes are always the same','Banks control the law','It would be too safe'],a:0,w:'Proposals to change the step-up and loan rules come up regularly.'}
+{t:'Why should you not build a plan that only works if the tax law never changes?',o:['Lawmakers can change tax rules','Taxes are always the same','Banks control the law','It would be too safe'],a:0,w:'Proposals to change the step-up and loan rules come up regularly.'},
+{t:"What did the lesson say about the claim that rich people never pay taxes?",o:["It is not true","It is always true","It is true only on weekends","It is true for everyone who owns a house"],a:0,w:"The method delays capital gains tax; other taxes are still paid."},
+{t:"Which tax does the method mainly delay?",o:["Property tax","Capital gains tax","Sales tax","Gas tax"],a:1,w:"Not selling means no gain is realized."},
+{t:"What did a 2026 Tax Policy Center analysis conclude?",o:["Most wealthy households do not rely mainly on borrowing","Every rich person lives only on loans","The step-up does not exist","Borrowing is illegal"],a:0,w:"Many are more likely to save or spend from income."},
+{t:"When you pass away with a loan, what usually happens to the debt?",o:["It vanishes","The government pays it","The lender forgets it","The family settles it, often by selling some of the asset"],a:3,w:"The debt stays until it is repaid."},
+{t:"Who besides billionaires borrows against assets?",o:["Nobody else","Regular people, against homes, cars and insurance policies","Only governments","Only banks"],a:1,w:"The difference at the top is scale and terms."},
+{t:"Your asset grows 3% a year and your loan costs 8%. What is happening?",o:["The loan is free","Your tax basis goes up","You are getting rich faster","Borrowing is a slow leak"],a:3,w:"The cost is higher than the growth."},
+{t:"How are estate tax and the stepped-up basis related?",o:["They are two different things","They are the same rule","Both only apply to Bitcoin","One cancels your loan"],a:0,w:"The step-up is an income tax idea; estate tax is separate."},
+{t:"Illinois has its own estate tax starting at about what amount?",o:["$40 million","$40,000","$4 million","$15 million"],a:2,w:"It is much lower than the federal exemption."},
+{t:"What is a sensible rule if you ever borrow?",o:["Borrow the maximum every time","Keep no cash on hand","Borrow far below the limit","Never plan to repay"],a:2,w:"A small loan leaves room for bad days."}
 ]}
 ];
 var S={};
