@@ -348,8 +348,19 @@ footer{padding:30px 0 60px;text-align:center;color:var(--mut);font-size:14px;bor
 <label for="r_email">Your email</label><input id="r_email" type="email" autocomplete="email">
 <button class="btn" onclick="sendReport()">Send my grades and unlock</button>
 <div id="r_msg" class="muted" style="margin-top:10px"></div></div>
-<div class="box big" id="offer" style="display:none"><b class="t">Nice work. Here is your offer.</b>
-<p>You finished the free intro. The full course has six parts: how Bitcoin is used as collateral, the forms of Bitcoin, wallet walkthroughs, seven lenders, taxes, passing it on to your family, the final exam, and your <b>certificate of completion</b>.</p>
+<div class="box big" id="offer" style="display:none"><b class="t">You finished Part 1. Now the real work begins.</b>
+<p style="font-size:1.1em"><b>You just learned the method the wealthy use to get cash without selling what they own. The full course shows you how to do it with Bitcoin, one clear step at a time.</b></p>
+<p>Here is what is waiting for you inside:</p>
+<ul style="list-style:none;padding:0;margin:10px 0">
+<li style="padding:6px 0 6px 28px;position:relative"><span style="position:absolute;left:0;color:#f7931a;font-weight:700">&#10003;</span>See exactly how Bitcoin can back a loan, so you can get cash without selling a single coin</li>
+<li style="padding:6px 0 6px 28px;position:relative"><span style="position:absolute;left:0;color:#f7931a;font-weight:700">&#10003;</span>Learn the different forms of Bitcoin and which one fits your goals</li>
+<li style="padding:6px 0 6px 28px;position:relative"><span style="position:absolute;left:0;color:#f7931a;font-weight:700">&#10003;</span>Follow hands-on, click-by-click walkthroughs, even if you have never used a crypto wallet</li>
+<li style="padding:6px 0 6px 28px;position:relative"><span style="position:absolute;left:0;color:#f7931a;font-weight:700">&#10003;</span>Explore the leading self-banking apps and learn how to compare them with confidence</li>
+<li style="padding:6px 0 6px 28px;position:relative"><span style="position:absolute;left:0;color:#f7931a;font-weight:700">&#10003;</span>Understand the tax side in plain English, so nothing surprises you</li>
+<li style="padding:6px 0 6px 28px;position:relative"><span style="position:absolute;left:0;color:#f7931a;font-weight:700">&#10003;</span>Learn how to pass your Bitcoin on to your family and build wealth that lasts</li>
+<li style="padding:6px 0 6px 28px;position:relative"><span style="position:absolute;left:0;color:#f7931a;font-weight:700">&#10003;</span>Build your own plan, pass the final exam, and earn your <b>certificate of completion</b></li>
+</ul>
+<p>No finance background needed. Everything is explained in plain English, and you can save your progress and pick up on any device.</p>
 <p><b>$75 for the rest of 2026.</b> The price goes up in January.</p>
 <a class="btn" id="buybtn" href="#" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Get the full course for $75</a>
 <a href="mailto:Blockwallstreetwork@proton.me?subject=Crypto%20payment%3A%20Bitcoin%20Borrow%20Bless%20(10%25%20off)&body=Hi%2C%20I%20would%20like%20to%20pay%20for%20the%20Bitcoin%20Borrow%20Bless%20full%20course%20with%20crypto%20for%2010%25%20off%20(%2467.50%20instead%20of%20%2475).%0A%0AMy%20name%3A%0ACoin%20and%20network%20I%20want%20to%20use%3A%0A%0APlease%20send%20me%20the%20payment%20instructions."
@@ -442,11 +453,26 @@ function sendReport(){
   fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
     body:JSON.stringify({access_key:KEY,subject:'FREE INTRO COMPLETED: '+name+' ('+o+'%)',from_name:'BWS Course Report',name:name,email:email,message:lines.join('\n')})})
   .then(function(r){return r.json();}).then(function(j){
-    if(j&&j.success){msg.style.color='#3fb97f';msg.textContent='Sent. Your offer is below.';try{localStorage.setItem('bbb_free_done','1');if(!localStorage.getItem('bbb_full_lastpart'))localStorage.setItem('bbb_full_lastpart','1');}catch(e){}showOffer();}
+    if(j&&j.success){msg.style.color='#3fb97f';msg.textContent='Sent. Your offer is below.';try{localStorage.setItem('bbb_free_done','1');if(!localStorage.getItem('bbb_full_lastpart'))localStorage.setItem('bbb_full_lastpart','1');}catch(e){}showOffer(true);}
     else{msg.style.color='#e0605e';msg.textContent='It did not send. Please try again.';}})
   .catch(function(){msg.style.color='#e0605e';msg.textContent='Could not send. Check your connection and try again.';});
 }
-function showOffer(){var b=document.getElementById('buybtn');b.href=BUY_URL;document.getElementById('offer').style.display='block';}
+function showOffer(pop){var b=document.getElementById('buybtn');b.href=BUY_URL;document.getElementById('offer').style.display='block';if(pop===true)popOffer();}
+function closePop(){var m=document.getElementById('offpop');if(m)m.parentNode.removeChild(m);document.body.style.overflow='';}
+function popOffer(){if(document.getElementById('offpop'))return;var m=document.createElement('div');m.id='offpop';
+m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+m.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;background:rgba(0,0,0,.82);overflow:auto;padding:16px;-webkit-overflow-scrolling:touch';
+var box=document.createElement('div');box.style.cssText='max-width:560px;margin:20px auto;background:#17171b;border:2px solid #f7931a;border-radius:16px;padding:22px 20px;color:#ece8df;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.6)';
+var x=document.createElement('button');x.type='button';x.setAttribute('aria-label','Close');x.innerHTML='&times;';x.onclick=closePop;
+x.style.cssText='position:absolute;right:10px;top:6px;background:none;border:0;color:#a9a396;font-size:34px;line-height:1;cursor:pointer';
+var c=document.getElementById('offer').cloneNode(true);c.removeAttribute('id');c.style.cssText='display:block;border:0;padding:0;margin:0;background:none';
+var ids=c.querySelectorAll('[id]');for(var i=0;i<ids.length;i++)ids[i].removeAttribute('id');
+var a=c.querySelector('a.btn');if(a)a.href=BUY_URL;
+var later=document.createElement('button');later.type='button';later.textContent='Maybe later';later.onclick=closePop;
+later.style.cssText='display:block;margin:10px auto 0;background:none;border:0;color:#a9a396;text-decoration:underline;font-size:16px;cursor:pointer';
+box.appendChild(x);box.appendChild(c);box.appendChild(later);m.appendChild(box);
+m.addEventListener('click',function(e){if(e.target===m)closePop();});
+document.body.appendChild(m);document.body.style.overflow='hidden';m.scrollTop=0;}
 function resetAll(){if(!confirm('Clear all your Part 1 answers?'))return;S={};save();try{localStorage.removeItem('bbb_free_done');}catch(e){}document.getElementById('offer').style.display='none';LESSONS.forEach(function(L,i){renderQuiz(L,i);});updateAll();}
 /* calculator */
 function money(x){return '$'+Math.round(x).toLocaleString('en-US');}
