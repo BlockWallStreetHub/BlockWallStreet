@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Morning Brew · Dec 17, 2026 | Block Wall Street</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a1630'/%3E%3Cpath d='M8 50V34h8V24h8v26h6V16h10v34h6V30h8v20z' fill='%23f2b53a'/%3E%3Crect x='6' y='50' width='52' height='4' fill='%23f2b53a'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0a1630;--navy2:#101f42;--navy3:#16294f;--gold:#f2b53a;--cream:#f4efe4;--mute:#9fb0d0;--red:#ff6b6b;--green:#5fd39a;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--navy);color:var(--cream);font-family:'Barlow',Arial,sans-serif;line-height:1.65;font-size:17px}
+  a{color:var(--gold)}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 20px 60px}
+  .kicker{font-family:'DM Mono',monospace;letter-spacing:.28em;font-size:12px;color:var(--gold);text-transform:uppercase;text-align:center}
+  h1.title{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:clamp(30px,6vw,44px);text-align:center;margin:10px 0 8px;line-height:1.15}
+  .date{text-align:center;color:var(--mute);font-family:'DM Mono',monospace;font-size:13px;margin-bottom:26px}
+
+  /* gate */
+  #gate{max-width:420px;margin:70px auto 0;text-align:center}
+  #gate p{color:var(--cream);margin:10px 0 18px;font-size:16px}
+  #gate input{width:100%;padding:13px 14px;border-radius:8px;border:0;margin-bottom:10px;font-size:16px;font-family:'Barlow',sans-serif}
+  #gate button{width:100%;padding:13px;border:0;border-radius:8px;background:var(--gold);color:#16120a;font-weight:700;font-size:16px;cursor:pointer;font-family:'Barlow',sans-serif}
+  #gate button:hover{filter:brightness(1.07)}
+  #gateErr{color:var(--red);font-size:14px;min-height:20px;margin-bottom:8px}
+  #gate .small{font-size:13px;color:var(--mute);margin-top:34px}
+
+  /* content */
+  #content{display:none}
+  .intro{font-size:18px;margin-bottom:26px}
+  h2{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:.06em;font-size:30px;color:var(--gold);margin:38px 0 10px;border-bottom:1px solid #263a66;padding-bottom:6px}
+  h3{font-size:18px;margin:18px 0 6px;color:#fff}
+  p{margin-bottom:14px}
+  ul{margin:0 0 16px 22px}
+  li{margin-bottom:8px}
+  .card{background:var(--navy2);border:1px solid #263a66;border-radius:12px;padding:18px 20px;margin:18px 0}
+  .line{background:linear-gradient(135deg,#1a2c58,#0f1d3d);border:1px solid var(--gold);border-radius:12px;padding:20px 22px;margin:20px 0}
+  .line .big{font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--gold);letter-spacing:.05em;line-height:1.1}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+  .stat{background:var(--navy2);border:1px solid #263a66;border-radius:10px;padding:12px 14px}
+  .stat b{display:block;font-family:'DM Mono',monospace;font-size:20px;color:#fff}
+  .stat span{font-size:13px;color:var(--mute)}
+  .dn{color:var(--red)} .up{color:var(--green)}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #263a66}
+  th{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase}
+  .btn{display:inline-block;background:var(--gold);color:#16120a;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:8px;margin:6px 8px 6px 0}
+  .btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+  .tag{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+  .src{font-size:12.5px;color:var(--mute);margin-top:30px}
+  .foot{margin-top:40px;border-top:1px solid #263a66;padding-top:18px;font-size:13px;color:var(--mute);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">The Morning Brew</div>
+  <h1 class="title">Two Green Days Don't Break a Bear</h1>
+  <div class="date">THURSDAY · DECEMBER 17, 2026</div>
+
+  <!-- ACCESS GATE -->
+  <div id="gate">
+    <p>You need an <b>access code</b> to read this newsletter. The code is in the email we sent you.</p>
+    <form id="gateForm" autocomplete="off">
+      <input type="email" id="gEmail" placeholder="Your email" required>
+      <input type="text" id="gCode" placeholder="Access code" required>
+      <div id="gateErr"></div>
+      <button type="submit">Open the newsletter</button>
+    </form>
+    <div class="small">No code? Email <a href="mailto:blockwallstreet638@gmail.com">blockwallstreet638@gmail.com</a></div>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <div id="content">
+
+    <p class="intro">Hey family. A couple of green candles showed up this week and the timeline started calling the bottom. Let's slow down, look at the facts, and talk about what actually changes the trend, plus what's new at Block Wall Street.</p>
+
+    <h2>The Market: A Bounce Is Not a Trend Change</h2>
+
+    <div class="stats">
+      <div class="stat"><b class="dn">$40,864</b><span>Dec 5 low, the 52-week low</span></div>
+      <div class="stat"><b>$51K+</b><span>Dec 9 bounce</span></div>
+      <div class="stat"><b class="dn">&lt; $44K</b><span>Dec 15 dip, then back to about $45.8K</span></div>
+      <div class="stat"><b>~$51K</b><span>Realized price (average cost of all coins)</span></div>
+    </div>
+
+    <p>Here is the week in order. Bitcoin hit about <b>$40,864 on December 5</b> as quantum-computing fears rattled the market. It bounced back over <b>$51,000 on December 9</b>. That looked like relief, and the very same day the Federal Reserve raised rates by a quarter point. By December 10 Bitcoin was back under $50,000 and more than <b>$471 million</b> of leveraged trades got liquidated. On December 14 Glassnode noted Bitcoin had slipped below its <b>realized price</b>, and on December 15 it dipped under $44,000 before bouncing toward $45,800.</p>
+
+    <p>That is the lesson. A bounce from $41K to $51K felt like a win and still got sold within a day. One or two green days do not reverse a trend. They are what bear markets are made of.</p>
+
+    <div class="line">
+      <div class="tag">Our line in the sand</div>
+      <div class="big">$80,000</div>
+      <p style="margin:8px 0 0">Until Bitcoin retakes $80K, we treat this as a bear market. Bitcoin topped above $126,000 in October 2025, so we are still far below the highs, and the first stop on the way up is the realized price near $51K. Reclaim that, hold it, and then talk to us about $80K.</p>
+    </div>
+
+    <h3>What would change the story</h3>
+    <ul>
+      <li><b>Higher highs and higher lows</b> on the daily and weekly chart, not one hot afternoon.</li>
+      <li><b>Steady ETF and stablecoin inflows</b> instead of money leaving the system.</li>
+      <li><b>A calmer dollar and calmer rates.</b> A strong dollar and rate hikes have been the headwind.</li>
+    </ul>
+
+    <p><b>Beginner translation:</b> the <i>realized price</i> is roughly the average price everyone in Bitcoin paid. When price sits below it, the average holder is losing money, and that is why rallies tend to get sold into. This is education, not a trading call. A bear market is where patient people plan, size their positions small, and protect their collateral.</p>
+
+    <h2>Macro Watch</h2>
+    <ul>
+      <li><b>The Fed hiked 25 basis points on Dec 9</b> and signaled more could follow.</li>
+      <li><b>Inflation is still hot.</b> November CPI came in at 3.7% over the past 12 months.</li>
+      <li><b>ECB decision today (Thursday, Dec 17).</b> Markets expect a rate rise. A stronger euro or dollar swing can move Bitcoin on the day, so expect noise.</li>
+    </ul>
+
+    <h2>DeFi: Quiet on the Surface, Busy Underneath</h2>
+    <ul>
+      <li><b>DeFi total value locked fell to about $56.4B on Dec 6.</b> That is a two-year low and roughly 66% below the October 2025 peak, with stablecoin supply shrinking about $2.7B at the same time.</li>
+      <li><b>The lending race is changing.</b> Morpho's share of DeFi lending has climbed to around 19 to 22 percent, while Aave's total value locked dropped by more than $10B after the KelpDAO exploit in April.</li>
+      <li><b>Morpho Midnight launched on Tempo on Dec 7</b> with fixed-term, fixed-rate lending aimed at fintechs. That is institutions testing DeFi rails even in a bear.</li>
+    </ul>
+    <p><b>Why this matters to you:</b> if you borrow against Bitcoin or ETH, a falling market is when health factors get tested. Know your liquidation price before you need to, and keep a cushion.</p>
+
+    <h2>Tokenized Stocks Are Real, and the Scanner Sees Them</h2>
+    <p>Robinhood Chain went live on mainnet on July 1 with 24/7 stock tokens, and on-chain tokenized equity trading has topped $9 billion this year. In September the SEC granted a conditional five-year "Innovation Exemption" for tokenized stocks, and Robinhood is aiming to bring tokenized stock trading to the U.S. by 2027.</p>
+    <div class="card">
+      <div class="tag">New on the Degen Desk</div>
+      <h3>The Scalp Scanner now reads tokenized stocks</h3>
+      <p>The tokenized stocks scanner is live and working on the Degen Desk. The Scalp Scanner now shows possible setups on <b>Robinhood tokens like PLTR, MU, META and SLV</b> right next to crypto, on the 1h, 4h and daily charts, each with a score, entry, stop and two targets, plus RSI, MACD and volume. Click a coin and it opens on the chart reader for technical analysis. Scalp Scanner is a members tool.</p>
+      <a class="btn" href="https://degendesk.blockwallstreet.biz/">Open the Degen Desk</a>
+    </div>
+
+    <h2>Privacy Is Having Its Moment</h2>
+    <p>Privacy coins grew into a roughly $33.6B sector this year, and Zcash crossed $1,000 for the first time on September 4. Zcash's NU7 network upgrade activated on November 6. Regulators are still watching this corner closely, so learn it before you touch it.</p>
+    <div class="card">
+      <div class="tag">New course</div>
+      <h3>Privacy in Crypto</h3>
+      <p>Our new privacy course breaks down the projects one at a time: <b>Zcash, NEAR, Starknet, Zano and Midnight</b>. You get the lessons, a quiz bank, and a step-by-step "Walk Through" video section on getting started, written so anyone can follow it.</p>
+      <a class="btn" href="https://blockwallstreet.biz/Privacy-Course-Sale-BWSSite.html">See it on the BWS site</a>
+    </div>
+
+    <h2>Course Spotlight: Bitcoin Borrow Bless</h2>
+    <p>This bear market is exactly why we built this one. Wealthy families have long used a simple method: hold assets that grow, borrow against them instead of selling, and pass them down. <b>Bitcoin Borrow Bless</b> teaches that method in plain English, from the history of collateral to how Bitcoin works as collateral, the different forms of Bitcoin, how self-banking apps work, and the estate and tax side.</p>
+    <ul>
+      <li><b>Part 1 is free.</b> Finish the quizzes and you will see how to unlock the full course.</li>
+      <li><b>Full course is $75 for the rest of 2026</b>, with a certificate at the end. Pay with crypto and take 10% off.</li>
+    </ul>
+    <a class="btn" href="https://blockwallstreethub.github.io/BitcoinBorrowBlessCoursePart1/">Start Part 1 Free</a>
+    <a class="btn ghost" href="https://blockwallstreet.biz/Bitcoin-Borrow-Bless-Full-Course-BWSSite.html">Get the Full Course</a>
+
+    <h2>Quick Hits</h2>
+    <ul>
+      <li>Quantum fear was the trigger for the Dec 5 to 6 flush. Keep an eye on it, but one scare does not rewrite Bitcoin's math.</li>
+      <li>Big holders and stablecoin whales kept stacking dry powder through the dip, according to Santiment.</li>
+      <li>Boot camp families: tonight's class moved to 8 PM CST. Check your email for the link.</li>
+    </ul>
+
+    <p style="margin-top:26px">Stay patient, stay liquid, and stay learning.</p>
+    <p><b>Amir</b><br>Block Wall Street</p>
+
+    <div class="src">Sources: Fortune, FinanceFeeds, Crypto Briefing, CoinDesk, Glassnode via Forklog, Santiment, CryptoNews, The Block, Decrypt and CMC data, compiled Dec 17, 2026. Prices move around the clock, so check live prices before you act.</div>
+
+    <div class="foot">Education only, not financial advice. Reply "unsubscribe" to stop receiving these emails.<br>© Block Wall Street · blockwallstreet.biz</div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  var CODE = "BWSNWSL";
+  var form = document.getElementById('gateForm');
+  var err  = document.getElementById('gateErr');
+  function unlock(){
+    document.getElementById('gate').style.display = 'none';
+    document.getElementById('content').style.display = 'block';
+    window.scrollTo(0,0);
+  }
+  try { if (sessionStorage.getItem('bws_brew_ok') === CODE) unlock(); } catch(e){}
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('gEmail').value.trim();
+    var code  = document.getElementById('gCode').value.trim().toUpperCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = 'Please enter a valid email.'; return; }
+    if (code !== CODE) { err.textContent = 'That code is not right. Check your email and try again.'; return; }
+    try { sessionStorage.setItem('bws_brew_ok', CODE); } catch(e){}
+    unlock();
+  });
+})();
+</script>
+</body>
+</html>
