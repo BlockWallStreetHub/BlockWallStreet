@@ -150,7 +150,7 @@ input[type=text]:focus,input[type=email]:focus{outline:2px solid var(--gold)}
 var CODE_HASH='8dd0dbd0c7ce68c37e374cd17b4d37d2f7790bfeb929b99e601956a861117a59';
 function sha(t){var b=new TextEncoder().encode(t);return crypto.subtle.digest('SHA-256',b).then(function(d){return Array.prototype.map.call(new Uint8Array(d),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')})}
 function openGate(){document.getElementById('gate').style.display='none'}
-var WORKER_URL=''; // optional: paste your Worker address here after deploying bws-beginners-webhook-worker.txt so each buyer's personal code works
+var WORKER_URL='https://bws-beginners-webhook.blockwallstreet638.workers.dev'; // optional: paste your Worker address here after deploying bws-beginners-webhook-worker.txt so each buyer's personal code works
 function fail(){document.getElementById('gmsg').textContent='That code did not work. Please check it and try again.'}
 function tryCode(){var v=document.getElementById('gcode').value.trim().toUpperCase();sha(v).then(function(h){if(h===CODE_HASH){try{localStorage.setItem('bws_beginner_unlocked',CODE_HASH)}catch(e){}openGate();return}
 if(!WORKER_URL){fail();return}
