@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Morning Brew | Monday, December 21, 2026 | Block Wall Street</title>
+<meta name="description" content="Bitcoin slips back below $46K as Japan's rate hike takes effect. Plus Trump Accounts for your kids and new courses from Block Wall Street.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1630'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23f2b53a' stroke-width='3'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='38' fill='%23f2b53a'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Bebas+Neue&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1630;--navy2:#101f42;--navy3:#16294f;--gold:#f2b53a;--cream:#f4efe4;--mute:#9fb0d0;--red:#ff6b6b;--green:#5fd39a;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--navy);color:var(--cream);font-family:'Barlow',Arial,sans-serif;line-height:1.65;font-size:17px}
+a{color:var(--gold)}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 60px}
+.kicker{font-family:'DM Mono',monospace;letter-spacing:.28em;font-size:12px;color:var(--gold);text-transform:uppercase;text-align:center}
+h1.title{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:clamp(30px,6vw,44px);text-align:center;margin:10px 0 8px;line-height:1.15}
+.date{text-align:center;color:var(--mute);font-family:'DM Mono',monospace;font-size:13px;margin-bottom:26px}
+/* gate */
+#gate{max-width:420px;margin:70px auto 0;text-align:center}
+#gate p{color:var(--cream);margin:10px 0 18px;font-size:16px}
+#gate input{width:100%;padding:13px 14px;border-radius:8px;border:0;margin-bottom:10px;font-size:16px;font-family:inherit}
+#gate button{width:100%;padding:13px 14px;border-radius:8px;border:0;background:var(--gold);color:#16120a;font-weight:700;font-size:16px;font-family:inherit;cursor:pointer}
+#gate .err{color:var(--red);font-size:14px;min-height:20px;margin-bottom:8px}
+#gate .small{font-size:13px;color:var(--mute);margin-top:34px}
+/* content */
+#content{display:none}
+.intro{font-size:18px;margin-bottom:26px}
+h2{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:.06em;font-size:30px;color:var(--gold);margin:38px 0 10px;border-bottom:1px solid #263a66;padding-bottom:6px}
+h3{font-size:18px;margin:18px 0 6px;color:#fff}
+p{margin-bottom:14px}
+ul{margin:0 0 16px 22px}
+li{margin-bottom:8px}
+.card{background:var(--navy2);border:1px solid #263a66;border-radius:12px;padding:18px 20px;margin:18px 0}
+.line{background:linear-gradient(135deg,#1a2c58,#0f1d3d);border:1px solid var(--gold);border-radius:12px;padding:20px 22px;margin:20px 0}
+.line .big{font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--gold);letter-spacing:.05em;line-height:1.1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.stat{background:var(--navy2);border:1px solid #263a66;border-radius:10px;padding:12px 14px}
+.stat b{display:block;font-family:'DM Mono',monospace;font-size:20px;color:#fff}
+.stat span{font-size:13px;color:var(--mute)}
+.dn{color:var(--red)}
+.up{color:var(--green)}
+.chart{margin:18px 0 6px}
+.chart img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #263a66}
+.cap{font-size:13px;color:var(--mute);margin:8px 0 18px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #263a66}
+th{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase}
+.btn{display:inline-block;background:var(--gold);color:#16120a;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:8px;margin:6px 8px 6px 0}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.tag{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.src{font-size:12.5px;color:var(--mute);margin-top:30px}
+.foot{margin-top:40px;border-top:1px solid #263a66;padding-top:18px;font-size:13px;color:var(--mute);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">The Morning Brew</div>
+  <h1 class="title">Japan Hikes, Bitcoin Slips Back</h1>
+  <div class="date">MONDAY · DECEMBER 21, 2026</div>
+
+  <div id="gate">
+    <p>You need an <b>access code</b> to read this newsletter. The code is in the email we sent you.</p>
+    <input id="em" type="email" placeholder="Your email" autocomplete="email">
+    <input id="cd" type="text" placeholder="Access code" autocomplete="off">
+    <div class="err" id="err"></div>
+    <button id="go" type="button">Open the newsletter</button>
+    <div class="small">No code? Email <a href="mailto:blockwallstreet638@gmail.com">blockwallstreet638@gmail.com</a></div>
+  </div>
+
+  <div id="content">
+    <p class="intro">Good morning, family. The weekend bounce ran out of steam right where we said it might, and a big rate hike overseas takes effect today. Below you will find the market read, the news that matters, a story for the parents and grandparents among you about Trump Accounts, and what is new at Block Wall Street.</p>
+
+    <h2>The Market: The Bounce Stalls</h2>
+    <div class="stats">
+      <div class="stat"><b>~$45.9K</b><span>Bitcoin on Monday morning</span></div>
+      <div class="stat"><b class="dn">$42,500</b><span>Key downside level, last week's low</span></div>
+      <div class="stat"><b class="up">$51,000</b><span>Key upside level, last week's high</span></div>
+      <div class="stat"><b class="dn">~48%</b><span>Bitcoin's drop so far in 2026</span></div>
+    </div>
+    <p>Bitcoin pushed above $47,000 on Saturday and again briefly on Sunday, and it could not hold either time. By Monday morning it had slipped below $46,000 in Asian trading, and it is trading around $45,900, down about 1.5% over 24 hours. Traders are pointing to continued ETF outflows, tighter monetary policy around the world, and ongoing worries about quantum computing. There was no single trigger, which is typical of a market that is simply tired.</p>
+
+    <div class="line">
+      <div class="tag">Our line in the sand</div>
+      <div class="big">The 20-Day EMA</div>
+      <p style="margin:8px 0 0">For as long as Bitcoin trades below its 20-day exponential moving average, the short-term trend is still down, and we treat rallies as bounces inside a larger decline. Saturday and Sunday are a good example: two attempts above $47,000, and two rejections. The bigger line we gave you last week, $80,000, has not changed.</p>
+    </div>
+
+    <h3>The range we are watching</h3>
+    <ul>
+      <li><b>Base range:</b> roughly $45,400 to $47,600, where price has been chopping.</li>
+      <li><b>Downside:</b> about $42,500, which is last week's low. A break below it puts the cycle low in play.</li>
+      <li><b>Upside:</b> about $51,000, which is last week's high, and it is the level bulls need to reclaim.</li>
+      <li><b>Leverage:</b> about $140 million in futures positions were liquidated over 24 hours, and roughly $97 million of that was longs.</li>
+    </ul>
+
+    <h3>What would change the story</h3>
+    <ul>
+      <li>A daily close back above the 20-day EMA that holds for more than a day or two.</li>
+      <li>A move through $51,000, followed by higher highs and higher lows on the daily chart.</li>
+      <li>Spot ETF money turning from outflows to steady inflows, because flows have been the missing piece.</li>
+    </ul>
+
+    <h2>Today's Stories</h2>
+    <h3>The Bank of Japan's hike takes effect today</h3>
+    <p>Japan raised its policy rate to 1.5%, the highest level since 1995, and the increase starts today. It is the Bank of Japan's third hike of 2026, and it came within nine days of hikes by the Federal Reserve and the European Central Bank. The yen barely moved, and Governor Ueda gave no timeline for the next increase. Why it matters for crypto: higher Japanese rates can unwind the yen carry trade, in which investors borrow cheap yen to buy riskier assets. The last two Japanese hikes this year passed without a disorderly unwind. Read more: <a href="https://crypto.com/en/market-updates/bank-of-japan-rate-hike-bitcoin">Crypto.com</a> and <a href="https://cryptopotato.com/japans-policy-rate-hits-a-31-year-high-of-1-50-what-happened-to-btc-after-past-boj-hikes">CryptoPotato</a>.</p>
+
+    <h3>Bitcoin ETFs: a small inflow after a heavy week</h3>
+    <p>U.S. spot Bitcoin ETFs lost about $902 million from December 14 to 18. Friday brought a $12.6 million inflow, the first in seven sessions, after six sessions that took out about $1.15 billion. For December so far, the funds are down about $1.71 billion, after a record $6.2 billion left in November. One day of inflows is not a trend, so we are watching whether it repeats this week. Source: <a href="https://financefeeds.com/bitcoin-price-45900-monday-worst-year-since-2022-etf-outflows-902-million-bull-51000-bear-42500/">FinanceFeeds</a>.</p>
+
+    <h3>Wall Street is rallying while Bitcoin lags</h3>
+    <p>U.S. stocks head into a holiday-shortened week after their strongest three-day rally since April 2025. The S&amp;P 500 gained about 3.3% last week and the Nasdaq about 5.5%, led by chip stocks, although the S&amp;P is still roughly 8% below its October 6 record. Bitcoin has not joined the party. That gap between stocks and crypto is one of the most important stories of the year-end. Read: <a href="https://finance.yahoo.com/markets/stocks/articles/wall-street-santa-claus-rally-120107822.html">Yahoo Finance</a> and <a href="https://www.brecorder.com/news/40454550/wall-street-week-ahead-inflation-data-headlines-holiday-shortened-week-as-investors-hope-for-santa-rally">Business Recorder</a>.</p>
+
+    <h3>Oil jumps after tanker attacks</h3>
+    <p>A series of attacks on oil tankers in the Middle East pushed U.S. crude up more than 5% and Brent more than 6% over the week, the largest weekly gains in nearly two months. Higher energy prices feed inflation worries, which is one reason central banks have been leaning toward higher rates. Source: <a href="https://www.kucoin.com/news/articles/crypto-daily-market-report-december-21-2026">KuCoin daily market report</a>.</p>
+
+    <h2>Family Money: Trump Accounts</h2>
+    <div class="card">
+      <div class="tag">For parents and grandparents</div>
+      <h3>Separate the man from the math</h3>
+      <p>Few topics stir up stronger feelings than the president, and the name on these accounts means many people react to the label before they read the rules. Our suggestion is simple: treat your feelings about him and the financial opportunity for your children as two separate questions, and answer each one on its own terms.</p>
+      <ul>
+        <li><b>Question 1: How do I feel about him?</b> That is personal and political. Your view, favorable or critical, is yours to keep.</li>
+        <li><b>Question 2: Does this help my child?</b> That is a financial question. It is answered with eligibility rules, taxes, time and arithmetic, and none of those depend on how anyone feels about the person who signed the law.</li>
+      </ul>
+      <p>The separation works in both directions. If you dislike the president, still look at free money offered to your child before dismissing it. If you admire him, still read the fine print, because an account is not a good idea only because a favorite politician's name is on it. If you do not have children or grandchildren under 18, this story may not apply to you.</p>
+
+      <h3>What the account is</h3>
+      <ul>
+        <li>An IRA-style savings account for a child under 18, created by the 2025 tax law signed on July 4, 2025. Accounts opened to the public on July 4, 2026.</li>
+        <li>The Treasury deposits a one-time $1,000 seed for U.S.-citizen children with a Social Security number who were born between January 1, 2025 and December 31, 2028. Older children can have an account but do not receive the seed.</li>
+        <li>Family, employers and others can add up to $5,000 per year in total. The seed and charitable gifts do not count against that limit.</li>
+        <li>Sign up with IRS Form 4547 or at trumpaccounts.gov. The IRS explains the program at irs.gov/trumpaccounts.</li>
+      </ul>
+
+      <h3>The private-sector "airdrops"</h3>
+      <p>Crypto readers will recognize the pattern: a large holder sends a small, equal slice to a very large number of addresses. Michael and Susan Dell pledged $250 for many children ages 10 and under born before 2025. SpaceX president Gwynne Shotwell and her husband announced one SpaceX share each for more than two million children ages 11 to 17. Elon Musk has publicly said he plans to give one SpaceX share to every child in America next year, but the mechanics have not been spelled out, so we treat it as an announcement and not a delivered gift.</p>
+
+      <h3>What to check before you act</h3>
+      <ul>
+        <li><b>Taxes:</b> This is not a 529 plan or a Roth account. At 18 it becomes a traditional-IRA-style account, so the seed and the growth are taxed as ordinary income when withdrawn.</li>
+        <li><b>Access:</b> The money is meant to be long-term, and early withdrawals before age 59&frac12; carry a 10% penalty, with some exceptions.</li>
+        <li><b>Investment rules:</b> What the account may hold has been changing, so read the current IRS guidance and not only a summary, ours included.</li>
+        <li><b>Compare:</b> A 529 plan has more tax advantages for education and much higher limits, and many families will want to compare the two.</li>
+      </ul>
+
+      <h3>Why time matters: a hypothetical</h3>
+      <p>Here is the $1,000 seed alone, with no further contributions, at assumed constant returns. These are illustrations, not forecasts, and real returns vary and can be negative.</p>
+      <table>
+        <thead><tr><th>Assumed yearly return</th><th>Value at 18</th><th>Value at 65</th></tr></thead>
+        <tbody>
+          <tr><td>6%</td><td>$2,854</td><td>$44,145</td></tr>
+          <tr><td>8%</td><td>$3,996</td><td>$148,780</td></tr>
+          <tr><td>10%</td><td>$5,560</td><td>$490,371</td></tr>
+        </tbody>
+      </table>
+      <p>These figures are before taxes and inflation. The lesson is the one we teach every day: time does much of the work, which is why a dollar a day keeps poverty away. Decide on the numbers and the rules, and leave the feelings about the man out of the spreadsheet.</p>
+    </div>
+
+    <h2>This Week on the Calendar</h2>
+    <ul>
+      <li><b>Today, Monday, Dec. 21:</b> Bank of Japan's 1.5% rate takes effect. No major U.S. economic data is scheduled.</li>
+      <li><b>Wednesday, Dec. 23:</b> U.S. November PCE inflation and third-quarter GDP, 8:30 a.m. ET. The ECB's higher deposit rate (2.75%) also starts this day.</li>
+      <li><b>Thursday, Dec. 24:</b> U.S. stock markets close early at 1:00 p.m. ET, and bond markets at 2:00 p.m. ET.</li>
+      <li><b>Friday, Dec. 25:</b> Christmas Day, U.S. markets closed. Crypto trades 24/7, but holiday liquidity is usually thin.</li>
+    </ul>
+    <p>Dates can shift, so double-check before you plan around them. Sources: <a href="https://us.plus500.com/en/newsandmarketinsights/21-dec-week-ahead-pce-inflation-gdp-yields">Plus500 week ahead</a> and <a href="https://vanderbiltreport.com/week-ahead-december-21-27-2026/">The Vanderbilt Report</a>.</p>
+
+    <h2>Course: The Complete Beginner's Course</h2>
+    <div class="card">
+      <div class="tag">Start here</div>
+      <h3>Bitcoin, Crypto &amp; DeFi: The Complete Beginner's Course</h3>
+      <p>This course is built for complete beginners, and we recommend it for readers ages 14 and 15 and up. It is taught in three parts. Part one covers <b>Bitcoin</b>. Part two walks through the major coins: <b>Bitcoin, Ethereum, XRP, Solana and Hyperliquid</b>. Part three compares <b>decentralized finance (DeFi) with traditional banking</b>, so you can see clearly what is the same and what is different.</p>
+      <p>The course takes about two to two and a half hours to complete. It includes a quiz after every section, a master exam, and a certificate of completion. The price is <b>$44</b>, and <b>every purchase includes a free 15-minute consultation</b> so you can ask your questions and plan your next steps with us.</p>
+      <a class="btn" href="https://blockwallstreet.biz/Beginners-Course-Landing-BWSSite.html">See the course</a>
+    </div>
+
+    <h2>Course: Privacy in Crypto</h2>
+    <div class="card">
+      <div class="tag">Go deeper</div>
+      <h3>Zcash, NEAR, Starknet, Zano and Midnight</h3>
+      <p>Privacy is one of the fastest-moving corners of the market. This course takes the leading privacy projects one at a time, so you learn what each network does and how it approaches privacy. It finishes with a How To module that walks through getting started step by step, supported by video lessons, and the quizzes and final exam are designed to make you work for the grade.</p>
+      <a class="btn" href="https://blockwallstreet.biz/Privacy-Course-Sale-BWSSite.html">See the Privacy course</a>
+    </div>
+
+    <p style="margin-top:28px">Stay patient, stay liquid, and stay learning.</p>
+    <p>Amir<br>Block Wall Street</p>
+
+    <div class="src">Sources: Crypto.com, CryptoPotato, FinanceFeeds, Yahoo Finance, Business Recorder, KuCoin, Plus500, The Vanderbilt Report, IRS (irs.gov/trumpaccounts), Fortune, Bloomberg Tax. Prices and levels are approximate and move quickly.</div>
+    <div class="foot">Education only, not financial, legal or tax advice. Crypto is risky, so do your own research. Tax rules and program details can change, so confirm current terms with the IRS and a qualified professional. Reply "unsubscribe" to stop receiving these emails.</div>
+  </div>
+</div>
+<script>
+(function(){
+  var CODE='BWSNWSL';
+  function open(){
+    document.getElementById('gate').style.display='none';
+    document.getElementById('content').style.display='block';
+    window.scrollTo(0,0);
+  }
+  try{ if(sessionStorage.getItem('bws_brew_ok')==='1'){ open(); } }catch(e){}
+  document.getElementById('go').addEventListener('click',function(){
+    var em=document.getElementById('em').value.trim();
+    var cd=document.getElementById('cd').value.trim().toUpperCase();
+    var err=document.getElementById('err');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ err.textContent='Please enter the email address this newsletter was sent to.'; return; }
+    if(cd!==CODE){ err.textContent='That access code is not correct. Check the email we sent you.'; return; }
+    err.textContent='';
+    try{ sessionStorage.setItem('bws_brew_ok','1'); }catch(e){}
+    open();
+  });
+  document.getElementById('cd').addEventListener('keydown',function(e){ if(e.key==='Enter'){ document.getElementById('go').click(); } });
+})();
+</script>
+</body>
+</html>
