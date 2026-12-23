@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Morning Brew | Wednesday, December 23, 2026 | Block Wall Street</title>
+<meta name="description" content="Bitcoin waits on inflation data, Strategy and Bitmine make big moves, plus our beginners course and a coding game for kids.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://blockwallstreet.biz/morning-brew-dec23-BWSSite.html">
+<meta property="og:title" content="The Morning Brew: You’ve Heard This Before">
+<meta property="og:description" content="Bitcoin waits on inflation data, Strategy and Bitmine make big moves, plus our beginners course and a coding game for kids.">
+<meta property="og:image" content="https://blockwallstreet.biz/morning-brew-share-BWSSite.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1630'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23f2b53a' stroke-width='3'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='38' fill='%23f2b53a'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Bebas+Neue&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1630;--navy2:#101f42;--navy3:#16294f;--gold:#f2b53a;--cream:#f4efe4;--mute:#9fb0d0;--red:#ff6b6b;--green:#5fd39a;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--navy);color:var(--cream);font-family:'Barlow',Arial,sans-serif;line-height:1.65;font-size:17px}
+a{color:var(--gold)}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 60px;position:relative;z-index:1}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:url('morning-brew-logo.png') center center / cover no-repeat;opacity:.45}
+.wrap{background:rgba(10,22,48,.55);border-radius:14px}
+.kicker{font-family:'DM Mono',monospace;letter-spacing:.28em;font-size:12px;color:var(--gold);text-transform:uppercase;text-align:center}
+h1.title{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:clamp(30px,6vw,44px);text-align:center;margin:10px 0 8px;line-height:1.15}
+.date{text-align:center;color:var(--mute);font-family:'DM Mono',monospace;font-size:13px;margin-bottom:26px}
+/* gate */
+#gate{max-width:420px;margin:70px auto 0;text-align:center}
+#gate p{color:var(--cream);margin:10px 0 18px;font-size:16px}
+#gate input{width:100%;padding:13px 14px;border-radius:8px;border:0;margin-bottom:10px;font-size:16px;font-family:inherit}
+#gate button{width:100%;padding:13px 14px;border-radius:8px;border:0;background:var(--gold);color:#16120a;font-weight:700;font-size:16px;font-family:inherit;cursor:pointer}
+#gate .err{color:var(--red);font-size:14px;min-height:20px;margin-bottom:8px}
+#gate .small{font-size:13px;color:var(--mute);margin-top:34px}
+/* content */
+#content{display:none}
+.intro{font-size:18px;margin-bottom:26px}
+h2{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:.06em;font-size:30px;color:var(--gold);margin:38px 0 10px;border-bottom:1px solid #263a66;padding-bottom:6px}
+h3{font-size:18px;margin:18px 0 6px;color:#fff}
+p{margin-bottom:14px}
+ul{margin:0 0 16px 22px}
+li{margin-bottom:8px}
+.card{background:var(--navy2);border:1px solid #263a66;border-radius:12px;padding:18px 20px;margin:18px 0}
+.line{background:linear-gradient(135deg,#1a2c58,#0f1d3d);border:1px solid var(--gold);border-radius:12px;padding:20px 22px;margin:20px 0}
+.line .big{font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--gold);letter-spacing:.05em;line-height:1.1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.stat{background:var(--navy2);border:1px solid #263a66;border-radius:10px;padding:12px 14px}
+.stat b{display:block;font-family:'DM Mono',monospace;font-size:20px;color:#fff}
+.stat span{font-size:13px;color:var(--mute)}
+.dn{color:var(--red)}
+.up{color:var(--green)}
+.chart{margin:18px 0 6px}
+.chart img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #263a66}
+.cap{font-size:13px;color:var(--mute);margin:8px 0 18px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #263a66}
+th{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase}
+.btn{display:inline-block;background:var(--gold);color:#16120a;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:8px;margin:6px 8px 6px 0}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.tag{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.src{font-size:12.5px;color:var(--mute);margin-top:30px}
+.foot{margin-top:40px;border-top:1px solid #263a66;padding-top:18px;font-size:13px;color:var(--mute);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">The Morning Brew</div>
+  <h1 class="title">You’ve Heard This Before</h1>
+  <div class="date">WEDNESDAY &middot; DECEMBER 23, 2026</div>
+
+  <div id="gate">
+    <p>You need an <b>access code</b> to read this newsletter. The code is in the email we sent you.</p>
+    <input id="em" type="email" placeholder="Your email" autocomplete="email">
+    <input id="cd" type="text" placeholder="Access code" autocomplete="off">
+    <div class="err" id="err"></div>
+    <button id="go" type="button">Open the newsletter</button>
+    <div class="small">No code? Email <a href="mailto:blockwallstreet638@gmail.com">blockwallstreet638@gmail.com</a></div>
+  </div>
+
+  <div id="content">
+<div class="line">
+<p>📉 <b>2017:</b> near $20,000, then down to about $3,000. "Dead."</p>
+<p>📈 <b>It came back and hit $69,000.</b></p>
+<p>📉 <b>2022:</b> down to about $16,000. "Dead" again.</p>
+<p>📈 <b>It came back and passed $120,000.</b></p>
+<p><b>The people who laughed at $3,000 wished they had it at $16,000. The ones who ran at $16,000 wished they had it at $47,000.</b></p>
+<p style="margin:0"><i>Bitcoin is sitting near $47,000 this morning. Nobody can promise what happens next, but the people who study the pattern, and stay calm, have the advantage right now.</i></p>
+</div>
+<p class="intro">Good morning, family. Grab your coffee. Here is what moved crypto overnight and what to watch as the holiday week rolls on.</p>
+<h2>Market Snapshot</h2>
+<div class="stats">
+<div class="stat"><b>~$47,400</b><span>Bitcoin, up roughly 5.5% on the day</span></div>
+<div class="stat"><b>~$1,527</b><span>Ethereum</span></div>
+<div class="stat"><b>~$0.77</b><span>XRP</span></div>
+<div class="stat"><b>~$58.90</b><span>Solana</span></div>
+</div>
+<p class="cap">Prices as of early Wednesday, via the Cointelegraph ticker. Bitcoin was closer to $45K for much of Tuesday, so it is bouncing around.</p>
+<h2>Today's Stories</h2>
+<h3>Bitcoin waits on inflation data while chip stocks wobble</h3><p>Bitcoin spent Tuesday hovering around $45K after the U.S. House voted 331-0 to limit China's access to advanced AI chips, which knocked tech stocks lower. Today's core PCE inflation reading, the Fed's favorite yardstick, could set the mood, and spot Bitcoin ETFs saw about $217M leave on Monday. Source: <a href="https://cointelegraph.com/markets/bitcoin-holds-45k-chip-stocks-fall-investors-us-inflation-data">Cointelegraph</a>.</p>
+<h3>Strategy buys more Bitcoin, tripling its weekly pace</h3><p>Michael Saylor's Strategy (formerly MicroStrategy) picked up 1,500 Bitcoin last week for about $68.3M, an average of roughly $45,551 each. That is triple the 500 it bought in each of the two weeks before, and it lifts the company's total to 855,000 BTC. It also spent about $328M buying back its own STRC preferred shares and added to its cash pile. Source: <a href="https://cointelegraph.com/news/strategy-500-btc-buy-stock-sales-raise-630-million">Cointelegraph</a> · <a href="https://cryptobriefing.com/strategy-buys-1500-btc-68-million/">Crypto Briefing</a>.</p>
+<h3>Tom Lee's Bitmine hits its goal of owning 5% of all Ether</h3><p>Bitmine, chaired by Tom Lee, now holds about 6.1 million ETH, which is 5% of Ethereum's total supply. It got there 17 months after launching its Ethereum treasury plan, with another 6,548 ETH bought last week. Roughly 85% of its ETH is staked, meaning it is put to work earning rewards. Lee has called 5% a hard cap for buying, but Bitmine has not said whether the weekly purchases will stop or what comes next. Source: <a href="https://theblock.co/news/markets/2026-12-21-tom-lees-bitmine-reaches-5-of-ethereum-supply-goal-after-17-months-of-relentless-buying-456310">The Block</a> · <a href="https://decrypt.co/385574/tom-lees-bitmine-hits-5-of-ethereum-supply-with-latest-eth-purchase">Decrypt</a>.</p>
+<h3>Circle puts $300M behind trading on its Arc blockchain</h3><p>Circle, the company behind the USDC stablecoin, is committing $300M to a partnership with Variational Research to bring more derivatives trading to Arc, its own blockchain. That includes a $100M investment in Variational, whose trading app is expected to bring more than $200M in USDC onto Arc. New accounts start settling on Arc in the coming weeks. Source: <a href="https://cointelegraph.com/news/circle-300-million-variational-arc-derivatives-deal">Cointelegraph</a>.</p>
+<h3>VanEck launches a money market fund built for stablecoin reserves</h3><p>VanEck rolled out a tokenized money market fund designed for companies that issue stablecoins, holding only the cash and short-term Treasurys the new GENIUS Act allows as reserves. The law takes effect January 18, 2027, so expect more Wall Street firms to race into this space. Source: <a href="https://cointelegraph.com/news/vaneck-tokenized-money-market-fund-stablecoin-genius-act">Cointelegraph</a>.</p>
+<h3>Ether ETFs string together three days of inflows</h3><p>U.S. spot Ether ETFs gathered about $119M over the last three trading days, a nice change after an 11-week stretch of withdrawals. Bitcoin funds went the other way, with roughly $1.9B out so far in December. Source: <a href="https://cointelegraph.com/markets/ether-etf-three-day-inflow-bitcoin-outflows">Cointelegraph</a>.</p>
+<h3>Turkish exchange Paribu pauses withdrawals after a hot wallet incident</h3><p>Paribu froze deposits and withdrawals after a security problem hit its hot wallets, the internet-connected ones. Its founder says the issue is small, under control and that customer funds are safe, with most assets held offline in cold storage. A good reminder of why where you keep your crypto matters. Source: <a href="https://cointelegraph.com/news/crypto-exchange-paribu-halts-withdrawals-after-hot-wallet-incident">Cointelegraph</a>.</p>
+<h3>Russia moves to make illegal crypto mining a crime</h3><p>Russian lawmakers passed a bill that adds criminal penalties for unregistered mining, with fines up to 1.5 million rubles and up to five years in prison for organized groups or the largest cases. It still needs the Federation Council and the president's signature. Only about 1,500 of an estimated 50,000 miners had registered so far. Source: <a href="https://cointelegraph.com/news/russia-pass-bill-prison-illegal-crypto-mining">Cointelegraph</a>.</p>
+<h3>Governments switch off online services over AI hacker fears</h3><p>Agencies in Australia, Switzerland and Japan are pausing some online services over the holidays, worried that AI-powered attackers could take advantage of thin staffing. Some systems stay dark until January 4. Stay sharp with your own passwords and phishing links this week too. Source: <a href="https://cointelegraph.com/news/governments-take-services-offline-as-ai-hackers-threaten-christmas">Cointelegraph</a>.</p>
+<h3>U.S. lawmakers tell banks and crypto to get quantum-ready</h3><p>A bipartisan group of House members sent a letter to 48 financial groups urging a quick move to quantum-resistant encryption. Ethereum developers are aiming for improvements in next year's Hegotá upgrade, and Bitcoin developers are working on new signature ideas. Source: <a href="https://cointelegraph.com/news/us-lawmakers-urge-crypto-banks-to-go-post-quantum-in-no-fail-mission">Cointelegraph</a>.</p>
+<h3>Eclipse announces it is shutting down</h3><p>The Ethereum layer-2 network Eclipse will wind down, with deposits closing January 15 and the network stopping on March 31. Anyone with funds there needs to start ETH withdrawals through its bridge by February 15. Check on your funds in smaller networks from time to time. Source: <a href="https://cointelegraph.com/news/eclipse-wind-down-two-years-mainnet-launch">Cointelegraph</a>.</p>
+<h2>This Week on the Calendar</h2>
+<ul><li><b>Wed, Dec 23:</b> U.S. core PCE inflation for November and the final Q3 GDP number</li><li><b>Thu, Dec 24:</b> U.S. jobless claims, and U.S. stocks close early</li><li><b>Fri, Dec 25:</b> Christmas Day with U.S. markets closed, and about $9.5B of Bitcoin options expire</li></ul>
+<p>Sources: <a href="https://cointelegraph.com/markets/bitcoin-holds-45k-chip-stocks-fall-investors-us-inflation-data">Cointelegraph</a> · <a href="https://thriveinmarkets.com/market-insights/week-ahead-2026-12-21/">Thrive in Markets</a></p>
+<h2>New to Crypto? Start With the Beginners Course</h2>
+<div class="card"><div class="tag">Only $44</div><h3>Bitcoin, Crypto &amp; DeFi: The Complete Beginner's Course</h3>
+<p>This course is built for complete beginners, and we recommend it for readers ages 14 and 15 and up. It is taught in three parts. Part one covers Bitcoin. Part two walks through the major coins: Bitcoin, Ethereum, XRP, Solana and Hyperliquid. Part three compares decentralized finance (DeFi) with traditional banking.</p>
+<p>The course takes about two to two and a half hours to complete. It includes a quiz after every section, a master exam and a certificate of completion. Every purchase includes a free 15-minute consultation.</p>
+<a class="btn" href="https://blockwallstreet.biz/Beginners-Course-Landing-BWSSite.html">See the course</a></div>
+<h2>Learn to Code With Black Belt Code</h2>
+<div class="card"><p>Black Belt Code is our browser-based coding game, and it is a great way for kids and teens to learn. It is set in Chicago's Black Belt in 1929, "The Future That Never Was." You play a new Ledger Clerk who must learn real JavaScript, run the numbers, and stop someone who is fixing the books and rigging the Policy Wheel.</p>
+<p>The game has nine coding chapters that cover policy odds and house edge, hashing and ledger chains, and it ends with a certificate. Policy and numbers games are presented as history and math lessons.</p>
+<a class="btn" href="https://blockwallstreet.biz/black-belt-code-BWSSite.html">Play Black Belt Code</a></div>
+<p style="margin-top:28px">Catch us live on YouTube: <a href="https://www.youtube.com/@ChicagoCryptoHustler444">Chicago Crypto Hustler</a></p>
+<p>Amir<br>Block Wall Street</p>
+<div class="foot">Education only, not financial, legal or tax advice. Crypto is risky and you can lose money, so do your own research. Reply "unsubscribe" to stop receiving these emails.</div>
+</div>
+</div>
+<script>
+(function(){
+  var CODE='BWSNWSL';
+  function open(){
+    document.getElementById('gate').style.display='none';
+    document.getElementById('content').style.display='block';
+    window.scrollTo(0,0);
+  }
+  try{ if(sessionStorage.getItem('bws_brew_ok')==='1'){ open(); } }catch(e){}
+  document.getElementById('go').addEventListener('click',function(){
+    var em=document.getElementById('em').value.trim();
+    var cd=document.getElementById('cd').value.trim().toUpperCase();
+    var err=document.getElementById('err');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ err.textContent='Please enter the email address this newsletter was sent to.'; return; }
+    if(cd!==CODE){ err.textContent='That access code is not correct. Check the email we sent you.'; return; }
+    err.textContent='';
+    try{ sessionStorage.setItem('bws_brew_ok','1'); }catch(e){}
+    open();
+  });
+  document.getElementById('cd').addEventListener('keydown',function(e){ if(e.key==='Enter'){ document.getElementById('go').click(); } });
+})();
+</script>
+</body>
+</html>
