@@ -11,11 +11,20 @@ window.BWS_OFFERS = {
       "show": true
     },
     {
-      "title": "One-on-One Mentorship Program",
+      "title": "One-on-One Mentorship (2 Weeks)",
       "length": "4 sessions, 2 hrs each",
       "price": "$1,200",
       "desc": "2 hours a day, 2 days a week for 2 weeks: 4 sessions in all.",
       "link": "https://buy.stripe.com/3cI3cx2nm9KTavkfvy2sM0l",
+      "cal": "https://calendly.com/blockwallstreet/bitcoin-bully-mentorship",
+      "show": true
+    },
+    {
+      "title": "One-on-One Mentorship (4 Weeks)",
+      "length": "8 sessions, 2 hrs each",
+      "price": "$2,200",
+      "desc": "2 hours a day, 2 days a week for 4 weeks: 8 sessions in all. Includes On-Chain Finance & Wealth Structuring.",
+      "link": "https://buy.stripe.com/dRm9AVbXW6yHfPE3MQ2sM12",
       "cal": "https://calendly.com/blockwallstreet/bitcoin-bully-mentorship",
       "show": true
     },
